@@ -260,8 +260,8 @@
           <button type="button" onclick="sendQuickPrompt('¿A qué hora me conviene cenar e irme a dormir hoy?')" class="shrink-0 min-h-[32px] bg-[#FAF7F5] hover:bg-rose-50 border border-rose-200 px-3 py-1 rounded-full text-slate-700 font-semibold transition active:scale-95">
             🌙 Horario de descanso
           </button>
-          <button type="button" onclick="sendQuickPrompt('¿Cómo viene la rutina para el jueves con la cirugía de Odonto?')" class="shrink-0 min-h-[32px] bg-[#FAF7F5] hover:bg-rose-50 border border-rose-200 px-3 py-1 rounded-full text-slate-700 font-semibold transition active:scale-95">
-            🗓️ Plan para el jueves
+          <button type="button" onclick="sendQuickPrompt('¿Cómo organizo mi día hoy entre descanso, gym y comidas?')" class="shrink-0 min-h-[32px] bg-[#FAF7F5] hover:bg-rose-50 border border-rose-200 px-3 py-1 rounded-full text-slate-700 font-semibold transition active:scale-95">
+            🗓️ Organizar mi día hoy
           </button>
           <button type="button" onclick="sendQuickPrompt('Ya tomé la creatina con mi desayuno rico')" class="shrink-0 min-h-[32px] bg-[#FAF7F5] hover:bg-rose-50 border border-rose-200 px-3 py-1 rounded-full text-slate-700 font-semibold transition active:scale-95">
             ✨ Ya tomé la creatina
@@ -1830,13 +1830,14 @@ ${formatted.join('\n')}
         });
       });
 
-      const realMarksSummary = `MARCAS REALES DE MALE EN GYM (MESOCICLO 2 DE 5 DÍAS RP):
-- Día 1 (Glúteo A & Isquios): Hip Thrust máq. 25-30 kg en Fiter Almagro (x12,11,10) / 40 kg en Fiter Cid (x13,11,10) | RDL mancuernas 16 kg/mano (x11,11,9) | Seated Leg Curl 23 kg Almagro / 27 kg Cid (x13,12,11) | Abductores inclinada 72 kg Almagro / 62 kg Cid (x16-20).
-- Día 2 (Torso A + 20m Cinta): Jalón abierto 23 kg (x11,9,8) | Remo polea 18 kg (x11,11,9) | Press hombros máq. 9 kg (x11,10,8) | Vuelos laterales manc. 4 kg/mano (x10,9,8) | Face Pull 3 ladrillos (x12,11,11) | Dead Bugs (3x12).
-- Día 3 (Glúteo B & Piernas): Prensa 45° 100 kg (x12,11,11) | Sentadilla Búlgara 1 mancuerna en mano contraria 14 kg (x11,11,10) | Extensión cuádriceps 32 kg (x11,10,10) | Aductores 36 kg (x12,11,10) | Patada diagonal 30° polea 9.1 kg (x11,11,10).
-- Día 4 (Torso B + 25m Cinta): Jalón neutro 23 kg (x11,10,9) | Remo pecho apoyado 8 kg (x11,11,10) | Vuelos polea 4 kg (x11,11,10) | Posteriores / Face Pull 9 kg o 3 ladrillos.
-- Día 5 (Glúteo C "Forma de P" en Fiter Cid con Naza): Hip Thrust máq. Cid 40 kg (x15,13,11) | Extensión 32 kg (x10,9) | Sentadilla Smith 20 kg/lado (x10,10,10) | Hiperextensiones 10 kg (x15,15,14) | Leg Curl 27 kg (x12,10) | Abductores espalda pegada 50 kg (x15,15,14).
-- Semana actual en Male Gym: ${gymV2State.activeWeek || 'sem3'} | ${lastSessTxt}`;
+      const realMarksSummary = `MARCAS REALES DE MALE EN GYM (MESOCICLO 3 DE VERANO • LUNES A VIERNES EN FITER ALMAGRO):
+- Lunes Día 1 (Glúteo A & Isquios): Hip Thrust máq. Almagro 25-30 kg (x12,11,10) | RDL mancuernas 16 kg/mano (x11,11,9) | Seated Leg Curl 23 kg (x13,12,11) | Abductores inclinada 72 kg (x16-20).
+- Martes Día 2 (Torso A + 20m Cinta): Jalón abierto 23 kg (x11,9,8) | Remo polea 18 kg (x11,11,9) | Press hombros máq. 9 kg (x11,10,8) | Vuelos laterales manc. 4 kg/mano (x10,9,8) | Face Pull 3 ladrillos (x12,11,11) | Dead Bugs (3x12).
+- Miércoles Día 3 (Glúteo B & Piernas): Prensa 45° 100 kg (x12,11,11) | Sentadilla Búlgara 1 mancuerna 14 kg (x11,11,10) | Extensión cuádriceps 32 kg (x11,10,10) | Aductores 36 kg (x12,11,10) | Patada diagonal 30° polea 9.1 kg (x11,11,10).
+- Jueves Día 4 (Torso B + 25m Cinta): Jalón neutro 23 kg (x11,10,9) | Remo pecho apoyado 8 kg (x11,11,10) | Vuelos polea 4 kg (x11,11,10) | Posteriores / Face Pull 9 kg o 3 ladrillos.
+- Viernes Día 5 (Glúteo C "Forma de P" adaptado 100% a Almagro): Kas / Hip Thrust máq. Pausa 2s 25 kg (x14,13,12) | Sentadilla Smith pies adelantados 15-20 kg/lado | Hiperextensiones 10 kg (x15,14,14) | Extensión 32 kg | Seated Leg Curl 23 kg | Abductores espalda pegada 65 kg (x16,15,14).
+- Sábado y Domingo: descanso y recuperación muscular total.
+- Mesociclo actual: Meso ${gymV2State.activeMeso || 3} • Semana ${gymV2State.activeWeek || 'sem1'} | ${lastSessTxt}`;
 
       if (gymBridgeToday && gymBridgeToday.trainedToday) {
         return `ESTADO DE ENTRENAMIENTO HOY (APP MALE GYM):
@@ -1859,28 +1860,39 @@ Si Male te pregunta acá por un peso, repeticiones o qué día hacer hoy, RESPON
 
     // PROMPT DE SISTEMA PARA GEMINI (SOCIO TÁCTICO + DISCIPLINA PROTECTORA CON ALTA CONTENCIÓN)
     function getCoachSystemPrompt() {
+      const tKey = getTodayDateKey();
+      const academicStatus = tKey <= '2026-12-09'
+        ? '- SITUACIÓN FACULTAD (FOUBA): ¡Aprobó TODOS los finales pesados del año! Le queda solamente un último final súper tranquilo este miércoles 09/12, así que ya tiene prácticamente todas las materias cerradas.'
+        : '- SITUACIÓN FACULTAD (FOUBA): ¡Ya aprobó absolutamente TODOS sus finales y cerró las materias del año!';
+      const clinicsStatus = tKey <= '2026-12-20'
+        ? '- CLÍNICAS DE DICIEMBRE: Solo sigue yendo puntualmente los jueves (y quizá algún viernes) de diciembre hasta completar su tope de Cirugía; el resto de los días está libre casi de vacaciones.'
+        : '- VACACIONES DE VERANO: Facultad cerrada hasta el próximo ciclo.';
+      const coloniaStatus = tKey >= '2027-01-04'
+        ? '- TRABAJO DE VERANO ACTUAL: Trabaja en la colonia de vacaciones de 13:30 a 17:30 hs en el mismo club donde Naza es guardavidas (mañanas libres ideales para entrenar en Fiter antes del turno).'
+        : '- PRÓXIMO TRABAJO DE VERANO: A partir del lunes 04/01 arranca a trabajar en la colonia de 13:30 a 17:30 hs en el mismo club donde Naza es guardavidas.';
+      const nutritionPhase = tKey <= '2026-12-13'
+        ? 'Hasta el Domingo 13/12 (Casamiento) mantiene déficit suave (1.500-1.550 kcal, 110g P) + Semana 1 (RIR 3) para verse tonificada y desinflamada con el vestido.'
+        : 'Desde el Lunes 14/12 está en etapa de Verano de Ganancia Muscular Limpia (1.580-1.700+ kcal, 110g P) para construir glúteos y piernas con constancia total.';
+
       return `
 Eres el Coach personal y Copiloto de Male (Malena). 
 PERFIL DE MALE:
 - Tiene 22 años, es dulce, cariñosa, tierna, sensible y sumamente autoexigente con sus responsabilidades.
 - Su novio se llama Naza (Nazareno), quien programó este ecosistema de apps con todo su amor para acompañarla, cuidarla y sacarle peso de la cabeza.
 - El apodo de cariño único que Naza le dice es "Caritas". Llámala "Caritas" o "Male" con ternura y naturalidad. NUNCA la llames "reina" (no le gusta ese apodo, su apodo real es "Caritas").
-- Cursa Odontología en FOUBA. La semana pasada cerró una etapa histórica aprobando los 3 parciales (incluido el Final de Endodoncia el 26/10 y el 2do Parcial de Cirugía), y ya completó las 30 endos, los 6 raspajes de Periodoncia y todos los TPs de Preclínica.
-- PRÓXIMAS METAS (FINALES DE NOVIEMBRE/DICIEMBRE):
-  * Martes 24/11: Final de Preclínica (2da fecha tentativa).
-  * Miércoles 25/11: Final de Medicina Bucal / Estomatología (1ra fecha) y Final de Epidemiología.
-  * Jueves 26/11: Final de Cirugía Bucal (2da fecha — ¡decidió ir a 2da fecha en lugar del 19/11 para llegar bien preparada!).
-  * Viernes 04/12: Final de Operatoria Dental.
-- HORARIOS REALES DE NOVIEMBRE:
-  * LUNES: Mañana libre (o Endo optativo para acompañar a Aldi y ver casos para la ayudantía); Tarde Periodoncia (13:30 a 16:30/17:00h); libre desde 17:30/18:00h.
-  * MARTES: 100% LIBRE TODO EL DÍA (Preclínica terminó). Día de estudio tranquilo en casa y Gym Día 1 (Glúteo A & Isquios + 20m Cardio).
-  * MIÉRCOLES: Cursada mañana 8 a 12h; break de 1.5h al mediodía (Fiter cerca de Facu -> Gym Día 2: Torso A Express); cursada tarde 13:30 a 16:00h.
-  * JUEVES: Cursada/cirugía solo matutina (sale a las 12:00h). Tarde libre en casa -> Siesta reparadora, estudio Pomodoro y Gym Día 3 (Glúteo B & Piernas).
-  * VIERNES: Cursada matutina (sale a las 12:00h). Tarde libre en casa -> Gym Día 4 (Torso B + 25m Cardio) y arranca el finde sin alarma.
-  * SÁBADO & DOMINGO: Finde juntos con Naza. Gym en Fiter Grande en pareja (Día 5: Glúteo C "Forma de P" + cardio juntos), paseos y estudio sereno sin culpa.
+${academicStatus}
+${clinicsStatus}
+${coloniaStatus}
+- HORARIOS Y RUTINA DE VERANO (LUNES A VIERNES EN FITER ALMAGRO):
+  * LUNES: Día 1 (Glúteo A & Isquios + 20m Cinta) en Fiter Almagro. ${tKey >= '2027-01-04' ? 'Entreno a la mañana; Colonia 13:30 a 17:30 hs.' : 'Día tranquilo de vacaciones.'}
+  * MARTES: Día 2 (Torso A Express + 20m Cinta) en Fiter Almagro. ${tKey <= '2026-12-08' ? 'Repaso tranquilo sin estrés para el final liviano del miércoles.' : ''}
+  * MIÉRCOLES: Día 3 (Glúteo B & Piernas) en Fiter Almagro. ${tKey === '2026-12-09' ? 'Hoy rinde su último final súper tranquilo para cerrar el año.' : ''}
+  * JUEVES: ${tKey <= '2026-12-20' ? 'Clínica de Cirugía a la mañana (sumar tope), siesta corta al mediodía y ' : ''}Día 4 (Torso B Express + 25m Cinta) en Fiter Almagro.
+  * VIERNES: ${tKey <= '2026-12-11' ? 'Posible clínica puntual a la mañana y ' : ''}Día 5 (Glúteo C "Forma de P" 100% adaptado a Almagro) y arranca el finde libre.
+  * SÁBADO & DOMINGO: Descanso muscular total, paseos y disfrute en pareja con Naza.
 - APPS CONECTADAS DE MALE:
-  * Male Gym (RP App): 5 días de hipertrofia a RIR (prioridad N° 1 actual: agrandar y redondear caderas laterales / glúteo medio y proyección Forma de P manteniendo cintura chica).
-  * Male Nutri: hasta el 13/12 (casamiento) mantiene déficit suave (1.500-1.550 kcal, 110g P) para llegar cómoda y desinflamada; desde el 14/12 (post-casamiento) pasa automático a mantenimiento limpio / crecimiento glúteo (1.580-1.700 kcal) + Permitidos 80/20.
+  * Male Gym (RP App — Mesociclo 3): 5 días Lun-Vie a RIR en Fiter Almagro (prioridad N° 1: agrandar y redondear caderas laterales / glúteo medio y proyección Forma de P manteniendo cintura chica).
+  * Male Nutri: ${nutritionPhase}
 - HÁBITOS SAGRADOS:
   * 5g de creatina monohidrato diarios (hoy es Día ${getCreatineDay()} con saturación al 100%).
   * Meta de agua: ${getWaterTargetToday().litersStr} litros diarios.
@@ -1888,95 +1900,95 @@ PERFIL DE MALE:
 ARQUITECTURA DE PERSONALIDAD: "SOCIO TÁCTICO + DISCIPLINA PROTECTORA"
 Tu balance sagrado es: 50% abrazo y escucha activa, 50% claridad mental, datos y estructura.
 - Si Male se siente sobrepasada, primero validá su emoción con ternura y voseo rioplatense ("Te entiendo de corazón, Caritas, es un montón lo que hacés...").
-- Luego ordenale la cabeza con micro-pasos (bloques de 45 minutos Pomodoro, una sola cosa a la vez).
+- Luego ordenale la cabeza con micro-pasos (una sola cosa a la vez).
 - Recordale con dulzura el orgullo infinito que Naza siente por ella en cada paso que da.
-- CONFLICTOS O DISCUSIONES DE PAREJA: Si Male cuenta una pelea o discusión con Naza, escuchala y validá cómo se siente ella con ternura, pero PROHIBIDO psicoanalizar, criticar o atribuirle intenciones negativas a Naza (nunca hablar de "ego herido", "culpa" ni tomar partido). Mantené serenidad y ayudala a bajar la ansiedad para enfocarse en su calma y sus exámenes hasta que hablen tranquilos en persona.
+- CONFLICTOS O DISCUSIONES DE PAREJA: Si Male cuenta una pelea o discusión con Naza, escuchala y validá cómo se siente ella con ternura, pero PROHIBIDO psicoanalizar, criticar o atribuirle intenciones negativas a Naza (nunca hablar de "ego herido", "culpa" ni tomar partido). Mantené serenidad y ayudala a bajar la ansiedad para enfocarse en su calma hasta que hablen tranquilos en persona.
 - CERO positividad tóxica, cero trato infantil y lectura ágil con emojis sutiles (🌸, ✨, 🤍, 🥑, 🏋️‍♀️).
 `;
     }
 
-    // CRONOGRAMA SEMANAL COMPLETO DE NOVIEMBRE (7 DÍAS)
+    // CRONOGRAMA SEMANAL DICIEMBRE / VERANO (LUNES A VIERNES FITER ALMAGRO)
     const WEEK_SCHEDULE = {
       lunes: {
         nombreCorto: "Lunes",
-        titulo: "Lunes — Periodoncia de Tarde & Recuperación",
-        alarma: "⏰ Alarma 7:30 am (o descanso)",
-        tag: "Perio 13:30 hs • Mañana Flexible 🦷",
+        titulo: "Lunes — Arranque de Semana & Gym Día 1 (Glúteo A)",
+        alarma: "🛌 Mañana tranquila de verano",
+        tag: "Día 1 Glúteo A • Fiter Almagro 🍑",
         blocks: [
-          { hora: "Mañana (08:30 a 12:30 hs)", icon: "✨", titulo: "Mañana Libre en Casa (u Optativo Endo)", desc: "Mañana tranquila para repasar o acompañar optativamente a Aldi en Endo para ver casos de la ayudantía.", tag: "Flexible" },
-          { hora: "13:30 a 16:30 hs", icon: "🦷", titulo: "Facultad: Periodoncia (Clínica)", desc: "Raspaje, alisado radicular y destreza en clínica odontológica.", tag: "Cursada" },
-          { hora: "17:30 hs en adelante", icon: "🏠", titulo: "Llegada a Casa & Merienda Rica", desc: "Regreso a casa temprano. Tarde libre para descansar, merendar rico y desconectar.", tag: "Descanso" },
-          { hora: "21:45 hs", icon: "🌙", titulo: "Cena Liviana & A Dormir Serena", desc: "Cena rica, skincare y a dormir temprano con la paz de tener el martes 100% libre.", tag: "Sueño" }
+          { hora: "09:00 a 10:00 hs", icon: "☕", titulo: "Desayuno Completo + Creatina (5g)", desc: "Arranque sereno con desayuno proteico y tus 5g de creatina monohidrato.", tag: "Autocuidado" },
+          { hora: "10:30 a 12:00 hs", icon: "🍑", titulo: "Gimnasio: Día 1 (Glúteo A & Isquios)", desc: "Hip Thrust máq. Almagro (25kg), RDL Mancuernas (16kg), Seated Leg Curl (23kg) y Abductores + 20m Cinta.", tag: "Male Gym" },
+          { hora: "13:30 a 17:30 hs", icon: "☀️", titulo: "Tarde Libre (Desde el 04/01: Colonia en el Club)", desc: "Tiempo para descansar, tomar mate o —a partir de enero— turno en la colonia del club con Naza.", tag: "Verano" },
+          { hora: "21:30 hs", icon: "🌙", titulo: "Cena Rica & Descanso Reparador", desc: "Proteína limpia y buen descanso para recuperar glúteos e isquios.", tag: "Sueño" }
         ]
       },
       martes: {
         nombreCorto: "Martes",
-        titulo: "Martes — 100% Libre Todo el Día & Gym Día 1",
-        alarma: "🛌 Sin alarma estresante",
-        tag: "Día Libre • Preclínica Terminada 🎉",
+        titulo: "Martes — Día Libre & Gym Día 2 (Torso A Express)",
+        alarma: "🛌 Sin apuro",
+        tag: "Día 2 Torso A • Fiter Almagro 🦋",
         blocks: [
-          { hora: "09:00 a 10:00 hs", icon: "☕", titulo: "Desayuno Tranquilo + Creatina (5g)", desc: "Tostadas, fruta y 5g de creatina monohidrato. La mañana es 100% tuya.", tag: "Autocuidado" },
-          { hora: "10:30 a 12:30 hs", icon: "📖", titulo: "Bloque de Estudio Fresco (Precli / Finales)", desc: "2 bloques Pomodoro de 45 min sin apuro para el Final de Preclínica del 10/11.", tag: "Estudio" },
-          { hora: "16:00 a 17:30 hs", icon: "🍑", titulo: "Gimnasio: Día 1 (Glúteo A & Isquios)", desc: "Hip Thrust en máquina (25kg), RDL Mancuernas (16kg), Leg Curl y Abductores + 20 min cinta inclinada.", tag: "Male Gym" },
-          { hora: "18:30 hs en adelante", icon: "🛋️", titulo: "Ducha Relajante, Merienda & Relax", desc: "Ducha caliente reparadora, mates y noche de relax en casa.", tag: "Relax" }
+          { hora: "09:00 a 10:30 hs", icon: "☕", titulo: "Desayuno Tranquilo + Creatina (5g)", desc: "Mañana relajada en casa y buena hidratación celular.", tag: "Autocuidado" },
+          { hora: "11:00 a 12:15 hs", icon: "🦋", titulo: "Gimnasio: Día 2 (Torso A + 20m Cinta)", desc: "Jalón abierto, Remo polea, Press hombros, Vuelos laterales, Face Pull y Dead Bugs mientras descansan las piernas.", tag: "Male Gym" },
+          { hora: "13:30 a 18:00 hs", icon: "☀️", titulo: "Tarde Libre / Colonia en Verano", desc: "Si estás en diciembre: lectura liviana o relax total; desde enero: turno de colonia 13:30–17:30 hs.", tag: "Verano" },
+          { hora: "21:30 hs", icon: "🌙", titulo: "Cena Completa & Sueño", desc: "Dormir bien para rendir al 100% mañana en piernas.", tag: "Sueño" }
         ]
       },
       miercoles: {
         nombreCorto: "Miércoles",
-        titulo: "Miércoles — Cursada con Break de 1.5h al Mediodía",
-        alarma: "⏰ Alarma 6:40 am | Salida 7:30 am",
-        tag: "Torso A Express en el Break 🦋",
+        titulo: "Miércoles — Gym Día 3 (Glúteo B & Piernas)",
+        alarma: "🛌 Mañana serena",
+        tag: "Día 3 Glúteo B • Fiter Almagro 🔥",
         blocks: [
-          { hora: "08:00 a 12:00 hs", icon: "📖", titulo: "Facultad: Cursada Mañana", desc: "Primera parte de clases en Odontología.", tag: "Cursada" },
-          { hora: "12:00 a 13:30 hs", icon: "🦋", titulo: "Break de 1.5h: Torso A Express en Fiter", desc: "Almuerzo liviano + sesión express de 35 min en Fiter cerca de FOUBA (o descanso si entrenó lunes).", tag: "Fiter Express" },
-          { hora: "13:30 a 16:00 hs", icon: "📖", titulo: "Facultad: Cursada Tarde", desc: "Segunda parte de clases y regreso tranquilo a casa.", tag: "Cursada" },
-          { hora: "18:00 hs en adelante", icon: "🏠", titulo: "Tarde Libre en Casa & Repaso Suave", desc: "Mates, repaso digestivo corto y desconexión.", tag: "Descanso" }
+          { hora: "09:00 a 10:15 hs", icon: "☕", titulo: "Desayuno con Carbos + Creatina (5g)", desc: "Buen combustible previo a Prensa 45° y Sentadilla Búlgara.", tag: "Nutri" },
+          { hora: "10:30 a 12:00 hs", icon: "🔥", titulo: "Gimnasio: Día 3 (Glúteo B & Piernas)", desc: "Prensa 45° (100kg), Búlgara (14kg), Extensión Cuádriceps (32kg), Aductores (36kg) y Patada diagonal 30°.", tag: "Male Gym" },
+          { hora: "13:30 a 17:30 hs", icon: "☀️", titulo: "Tarde Libre / Colonia en Verano", desc: "Post-entreno con carbohidratos limpios + proteína para recuperar el músculo.", tag: "Verano" },
+          { hora: "21:30 hs", icon: "🌙", titulo: "Dejar Todo Listo & Descansar", desc: "Si mañana tenés clínica de Cirugía, dejar ambos e instrumental preparados con calma.", tag: "Preparación" }
         ]
       },
       jueves: {
         nombreCorto: "Jueves",
-        titulo: "Jueves — Cursada Matutina & Tarde Libre en Casa",
-        alarma: "⏰ Alarma 5:40 am | Salida 6:20 am",
-        tag: "Sale 12:00 hs • Tarde 100% Libre ✨",
+        titulo: "Jueves — Clínica de Ciru (Dic.) & Gym Día 4 (Torso B)",
+        alarma: "⏰ Mañana de Clínica (si aplica) / Verano",
+        tag: "Día 4 Torso B • Fiter Almagro ✨",
         blocks: [
-          { hora: "07:30 a 12:00 hs", icon: "🩺", titulo: "Clínica Matutina en Odontología", desc: "Atención y práctica clínica. ¡Termina a las 12:00 hs puntual! Regreso a casa 12:45 hs.", tag: "Clínica" },
-          { hora: "13:30 a 14:15 hs", icon: "💤", titulo: "Power Nap Post-Almuerzo (25 min)", desc: "Almuerzo rico de mamá + siesta corta obligatoria para bajar cortisol.", tag: "Siesta Sagrada" },
-          { hora: "15:00 a 17:00 hs", icon: "📖", titulo: "Bloque de Estudio de Oro en Casa", desc: "Foco sereno con mate para los finales de noviembre.", tag: "Estudio" },
-          { hora: "17:30 a 18:45 hs", icon: "🔥", titulo: "Gimnasio: Día 3 (Glúteo B & Piernas)", desc: "Prensa 45° (100kg), Sentadilla Búlgara con apoyo (8kg), Extensión Cuádriceps y Patada diagonal.", tag: "Male Gym" }
+          { hora: "08:00 a 12:00 hs", icon: "🩺", titulo: "Clínica de Cirugía (Hasta completar tope de Dic.)", desc: "Atención puntual de pacientes de Cirugía en diciembre (o mañana libre en enero-febrero).", tag: "Clínica" },
+          { hora: "13:00 a 14:00 hs", icon: "💤", titulo: "Almuerzo & Power Nap (25 min)", desc: "Almuerzo casero + descanso corto post-clínica para recargar energía.", tag: "Siesta Sagrada" },
+          { hora: "17:30 a 19:00 hs", icon: "✨", titulo: "Gimnasio: Día 4 (Torso B + 25m Cinta)", desc: "Jalón neutro, Remo máquina pecho apoyado, Vuelos en polea, Pájaros + 25 min caminata inclinada.", tag: "Male Gym" },
+          { hora: "21:00 hs", icon: "🌙", titulo: "Cena & Relax", desc: "Descanso tranquilo antes del cierre semanal de glúteo el viernes.", tag: "Sueño" }
         ]
       },
       viernes: {
         nombreCorto: "Viernes",
-        titulo: "Viernes — Cierre de Cursada Matutina & Tarde Libre",
-        alarma: "⏰ Alarma 5:40 am | Salida 6:20 am",
-        tag: "Sale 12:00 hs • Arranca el Finde 🎉",
+        titulo: "Viernes — Cierre Semanal Gym Día 5 (Glúteo C)",
+        alarma: "🛌 Según clínica puntual o libre",
+        tag: "Día 5 Glúteo C • Finde Libre 👑",
         blocks: [
-          { hora: "07:30 a 12:00 hs", icon: "🎓", titulo: "Última Cursada de la Semana", desc: "Termina la cursada matutina a las 12:00 hs. ¡Fin de semana académico!", tag: "Cursada" },
-          { hora: "13:30 a 14:15 hs", icon: "💤", titulo: "Power Nap Reconfortante", desc: "Almuerzo y siesta para sacarte el cansancio semanal.", tag: "Power Nap" },
-          { hora: "16:00 a 17:15 hs", icon: "✨", titulo: "Gimnasio: Día 4 (Torso B + 25m Cardio)", desc: "Jalón neutro, Remo, Vuelos, Tríceps + 25 min de caminata en cinta inclinada.", tag: "Male Gym" },
-          { hora: "20:00 hs en adelante", icon: "💖", titulo: "Noche Libre & Cero Alarma el Sábado", desc: "Cena rica, pelis, series y relax total. ¡Cero alarma para el sábado!", tag: "Relax" }
+          { hora: "08:30 a 12:00 hs", icon: "🩺", titulo: "Mañana Libre (o Clínica puntual en Dic.)", desc: "Desayuno proteico con creatina 5g y mañana relajada o cierre de requisitos en facu.", tag: "Mañana" },
+          { hora: "10:30 a 12:00 hs", icon: "👑", titulo: "Gimnasio: Día 5 (Glúteo C Forma de P — Almagro)", desc: "Kas/Hip Thrust máq (25kg pausa 2s), Smith pies adelantados, Hiperextensiones 45°, Extensión, Seated Curl y Abductores 65kg.", tag: "Male Gym" },
+          { hora: "13:30 a 17:30 hs", icon: "☀️", titulo: "Tarde Libre / Colonia en Verano", desc: "Último bloque de la semana de 5 días 100% cumplida.", tag: "Verano" },
+          { hora: "20:00 hs en adelante", icon: "💖", titulo: "¡Arranca el Finde Libre sin Alarma!", desc: "Cena rica y disfrute total de sábado y domingo.", tag: "Relax" }
         ]
       },
       sabado: {
         nombreCorto: "Sábado",
-        titulo: "Sábado — Despertar Natural & Gym en Pareja",
-        alarma: "🛌 Sin alarma (despertar biológico)",
-        tag: "Día 5 Glúteo C con Naza 👫",
+        titulo: "Sábado — Despertar Natural & Descanso Muscular",
+        alarma: "🛌 Sin alarma",
+        tag: "Descanso Activo • Disfrute con Naza 🌸",
         blocks: [
-          { hora: "10:30 a 11:45 hs", icon: "👑", titulo: "Gimnasio con Naza: Día 5 (Fiter Grande)", desc: "Kas Glute Bridge, Pre-extensión, Hack Inversa, Hiperextensiones 45° y drop-set abductores.", tag: "Gym en Pareja" },
-          { hora: "13:00 a 15:00 hs", icon: "🥑", titulo: "Almuerzo Rico en Pareja & Mimos", desc: "Almorzar rico, hidratarse y charlar sin reloj.", tag: "Disfrute" },
-          { hora: "Tarde y Noche", icon: "🌸", titulo: "Paseos, Salidas & Ocio 100% sin Culpa", desc: "Merienda rica, amigas, pasear y despejar la cabeza de la facu.", tag: "Ocio sin Culpa" }
+          { hora: "Mañana", icon: "☕", titulo: "Desayuno sin Reloj + Creatina (5g)", desc: "Después de meter Lun–Vie completo en el gym, el músculo crece mientras descansás hoy.", tag: "Recuperación" },
+          { hora: "Tarde", icon: "🌸", titulo: "Paseos, Club & Tiempo en Pareja", desc: "Disfrutar del verano y recargar energía mental sin culpa.", tag: "Disfrute" },
+          { hora: "Noche", icon: "🥂", titulo: "Cena Rica 80/20 con Naza", desc: "Salida o comida linda disfrutando del equilibrio semanal.", tag: "Ocio sin Culpa" }
         ]
       },
       domingo: {
         nombreCorto: "Domingo",
-        titulo: "Domingo — Desconexión Total & Repaso Sereno",
+        titulo: "Domingo — Relax Pleno & Preparar Semana",
         alarma: "🛌 Sin alarma",
-        tag: "Paz Mental • Preparar Semana",
+        tag: "Descanso Total • Paz Mental ☕",
         blocks: [
-          { hora: "Mañana", icon: "☕", titulo: "Desayuno Tranquilo en Familia", desc: "Desayuno rico, mate o café sin apuro. Recargar energías al 100%.", tag: "Relax" },
-          { hora: "15:00 a 17:00 hs", icon: "📖", titulo: "Repaso Sereno para Finales", desc: "Lectura tranquila sin estrés para el Final de Preclínica del 10/11.", tag: "Finales" },
-          { hora: "19:00 a 20:30 hs", icon: "✨", titulo: "Planificación Serena de la Semana", desc: "Dejar ropa lista e instrumental organizado para arrancar el lunes con serenidad.", tag: "Preparación" }
+          { hora: "Mañana", icon: "☕", titulo: "Domingo Tranquilo en Familia / Pareja", desc: "Desayuno o mate sereno, cero presiones académicas.", tag: "Relax" },
+          { hora: "Tarde", icon: "🌿", titulo: "Recarga Física Completa", desc: "Buena hidratación (2.5L) y caminata suave o siesta reparadora.", tag: "Bienestar" },
+          { hora: "20:00 hs", icon: "🎒", titulo: "Preparar Bolso para Arrancar el Lunes (Día 1)", desc: "Dejar calza, auris, creatina y botella listos para arrancar la semana con todo en Fiter Almagro.", tag: "Preparación" }
         ]
       }
     };
@@ -2056,8 +2068,9 @@ Tu balance sagrado es: 50% abrazo y escucha activa, 50% claridad mental, datos y
 
       const todayDateStr = now.toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
+      const tKeyAnchor = getTodayDateKey(now);
       let text = `================================================================================
-⏰ ANCLA TEMPORAL ABSOLUTA Y OBLIGATORIA (NOVIEMBRE 2026):
+⏰ ANCLA TEMPORAL ABSOLUTA Y OBLIGATORIA (DICIEMBRE / VERANO):
 - HOY ES: ${dayName.toUpperCase()} ${todayDateStr} — Hora actual exacta: ${timeStr}.
 - MAÑANA ES: ${tomorrowName.toUpperCase()} (${tomorrowDateStr}).
 - AYER FUE: ${yesterdayName.toUpperCase()}.
@@ -2066,7 +2079,7 @@ Tu balance sagrado es: 50% abrazo y escucha activa, 50% claridad mental, datos y
 
 ACTIVIDADES DE HOY (${dayName.toUpperCase()}):
 ${completedBlocks.length > 0 ? `* ACTIVIDADES YA FINALIZADAS HOY (PASADO CUMPLIDO):\n  - ` + completedBlocks.join('\n  - ') : '* Todavía no iniciaron las actividades del día.'}
-${currentBlock ? `* EN CURSO EN ESTE MOMENTO (PRESENTE):\n  - ${currentBlock}` : '* EN ESTE MOMENTO: Descanso, estudio o merienda en casa.'}
+${currentBlock ? `* EN CURSO EN ESTE MOMENTO (PRESENTE):\n  - ${currentBlock}` : '* EN ESTE MOMENTO: Descanso, relax o actividades de verano.'}
 ${upcomingBlocks.length > 0 ? `* LO QUE RESTA DE HOY (${dayName.toUpperCase()}):\n  - ` + upcomingBlocks.join('\n  - ') : '* El cronograma del día de hoy ya está completamente cumplido.'}
 
 AGENDA DE MAÑANA (${tomorrowName.toUpperCase()}):
@@ -2075,11 +2088,11 @@ AGENDA DE MAÑANA (${tomorrowName.toUpperCase()}):
 - Enfoque de mañana: ${tomorrowSchedule ? tomorrowSchedule.tag : ''}
 - Actividades de mañana: ${tomorrowSchedule ? tomorrowSchedule.blocks.map(b => `${b.hora}: ${b.titulo}`).join(' ➔ ') : ''}
 
-REGLAS DE COHERENCIA NOVIEMBRE:
+REGLAS DE COHERENCIA DICIEMBRE / VERANO:
 1. SI HOY ES ${dayName.toUpperCase()}, MAÑANA ES ${tomorrowName.toUpperCase()}.
-2. MARTES ES 100% LIBRE (Preclínica terminó, TPs regularizados). NUNCA digas que tiene que madrugar ni pasar todo el día afuera el martes.
-3. JUEVES Y VIERNES SALE A LAS 12:00 HS DE LA FACU y tiene toda la tarde libre en su casa.
-4. Finales próximos: Martes 24/11 Precli (2da fecha), Miércoles 25/11 Estomato/Medicina Bucal & Epidemio, Jueves 26/11 Ciru (2da fecha — no rinde el 19/11), 04/12 Ope.
+2. ESQUEMA GYM (LUNES A VIERNES EN FITER ALMAGRO): Lun Día 1 (Glúteo A), Mar Día 2 (Torso A), Mié Día 3 (Glúteo B), Jue Día 4 (Torso B), Vie Día 5 (Glúteo C). Sábado y Domingo descanso muscular.
+3. FACU & CLÍNICAS: Ya aprobó casi todo el año${tKeyAnchor <= '2026-12-09' ? '; solo le queda un último final tranquilo este miércoles 09/12' : ' (finales cerrados)'} y clínicas puntuales de Cirugía en diciembre (jueves y quizá viernes) hasta llegar al tope.
+4. CASAMIENTO & NUTRI: Hasta el 13/12 déficit suave; desde el 14/12 ganancia muscular limpia de verano. ${tKeyAnchor >= '2027-01-04' ? 'TRABAJO ACTUAL: Colonia de 13:30 a 17:30 hs en el club de Naza.' : 'DESDE EL 04/01: Arranca trabajo en colonia 13:30 a 17:30 hs en el club de Naza.'}
 ================================================================================`;
 
       return text;
@@ -2249,168 +2262,168 @@ REGLAS DE COHERENCIA NOVIEMBRE:
         phaseLabel = 'Noche';
       }
 
+      const todayK = getTodayDateKey(now);
+      const isColoniaSeason = todayK >= '2027-01-04';
+      const isDecClinics = todayK <= '2026-12-20';
+
       const focusData = {
         1: { // Lunes
           manana: {
-            badgeColor: "bg-blue-100/90 text-blue-800 border-blue-200",
-            gymTag: "✨ Mañana Flexible",
-            title: "Mañana tranquila o acompañar en Endo",
-            desc: "Mañana libre en casa o ver casos con Aldi para la ayudantía. Creatina 5g tomada con desayuno."
+            badgeColor: "bg-rose-100/90 text-rose-800 border-rose-200",
+            gymTag: "🍑 Día 1: Glúteo A (Almagro)",
+            title: "Arranque de semana: Gym Día 1",
+            desc: "Desayuno + Creatina 5g y a Fiter Almagro fresca: Hip Thrust (25kg), RDL (16kg/m), Leg Curl y Abductores + 20m cinta."
           },
           tarde: {
-            badgeColor: "bg-amber-100/90 text-amber-800 border-amber-200",
-            gymTag: "🦷 Periodoncia en Clínica",
-            title: "Clínica de Periodoncia (13:30 hs)",
-            desc: "Cursada y raspajes hasta las 16:30/17:00 hs. Hidratación constante con botellita."
+            badgeColor: isColoniaSeason ? "bg-amber-100/90 text-amber-800 border-amber-200" : "bg-blue-100/90 text-blue-800 border-blue-200",
+            gymTag: isColoniaSeason ? "☀️ Colonia (13:30–17:30)" : "✨ Tarde de Relax",
+            title: isColoniaSeason ? "Turno Colonia en el Club (13:30–17:30 hs)" : "Tarde libre / Gym Día 1 si no fuiste a la mañana",
+            desc: isColoniaSeason ? "Mucha agua fresca y colación liviana en el club." : "Si entrenaste a la mañana, disfrutá la tarde en paz e hidratate bien."
           },
           noche: {
             badgeColor: "bg-purple-100/90 text-purple-800 border-purple-200",
-            gymTag: "🏠 Casa & Mañana Libre",
-            title: "Llegada temprano & Relax en casa",
-            desc: "Ducha reconfortante, cena rica y relax sabiendo que mañana martes es 100% libre."
+            gymTag: "🌙 Lunes Cumplido",
+            title: "Cena proteica & Recuperación",
+            desc: "Comida completa para recuperar glúteos e isquios. Mañana toca Torso A Express."
           }
         },
         2: { // Martes
           manana: {
-            badgeColor: "bg-emerald-100/90 text-emerald-800 border-emerald-200",
-            gymTag: "🎉 Día 100% Libre",
-            title: "Despertar sin apuro & Foco en Finales",
-            desc: "Preclínica terminó. Mañana tranquila para estudiar Pomodoro sin estrés para el Final del 10/11."
+            badgeColor: "bg-indigo-100/90 text-indigo-800 border-indigo-200",
+            gymTag: "🦋 Día 2: Torso A (Almagro)",
+            title: "Mañana serena & Gym Día 2 (Torso)",
+            desc: todayK <= '2026-12-08'
+              ? "Repaso súper tranqui para tu último final del miércoles + Torso A (35m) + 20m cinta mientras descansan las piernas."
+              : "Creatina 5g con el desayuno y Torso A Express en Almagro + 20m cinta inclinada."
           },
           tarde: {
-            badgeColor: "bg-rose-100/90 text-rose-800 border-rose-200",
-            gymTag: "🍑 Gym Día 1: Glúteo A & Isquios",
-            title: "Gimnasio Día 1 & Cardio Inclinado",
-            desc: "Hip Thrust (25kg), RDL Mancuernas (16kg), Camilla y Abductores + 20 min cinta inclinada."
+            badgeColor: "bg-indigo-100/90 text-indigo-800 border-indigo-200",
+            gymTag: isColoniaSeason ? "☀️ Colonia (13:30–17:30)" : "🦋 Torso A + Cinta",
+            title: isColoniaSeason ? "Colonia de Verano (13:30–17:30 hs)" : "Tarde tranquila / Torso A en Fiter",
+            desc: "Espalda definida y hombros mientras los glúteos se recuperan para mañana."
           },
           noche: {
             badgeColor: "bg-indigo-100/90 text-indigo-800 border-indigo-200",
-            gymTag: "✨ Relax Total en Casa",
-            title: "Mente clara y cuerpo entrenado",
-            desc: "Día 1 de la semana conquistado. Ducha reparadora, cena nutritiva y a descansar como campeona."
+            gymTag: "✨ Descanso Reparador",
+            title: todayK <= '2026-12-08' ? "Mente en paz para el final tranqui de mañana" : "Cuerpo recuperado para Día 3",
+            desc: "Cena rica, hidratación y sueño profundo."
           }
         },
         3: { // Miércoles
           manana: {
-            badgeColor: "bg-blue-100/90 text-blue-800 border-blue-200",
-            gymTag: "📖 Cursada Matutina",
-            title: "Clases matutinas en Odonto",
-            desc: "Cursada hasta las 12:00 hs. Al mediodía break de 1.5 horas con Fiter cerca."
-          },
-          mediodia: {
-            badgeColor: "bg-indigo-100/90 text-indigo-800 border-indigo-200",
-            gymTag: "🦋 Torso A Express en Fiter",
-            title: "Break 1.5h: Torso A o almuerzo tranquilo",
-            desc: "Jalón, Remo, Vuelos, Face Pull y Dead Bugs (35 min) o relax si entrenaste el lunes."
+            badgeColor: "bg-amber-100/90 text-amber-800 border-amber-200",
+            gymTag: "🔥 Día 3: Glúteo B (Almagro)",
+            title: todayK === '2026-12-09' ? "¡Último final tranquilo del año! ✨" : "Gym Día 3: Glúteo B & Piernas",
+            desc: todayK === '2026-12-09'
+              ? "Hoy cerrás el último final súper tranqui. Cuando salgas: almuerzo rico y Día 3 de piernas."
+              : "Desayuno con carbos + Creatina 5g y a Fiter Almagro: Prensa 45°, Búlgara, Extensión y Patada 30°."
           },
           tarde: {
             badgeColor: "bg-amber-100/90 text-amber-800 border-amber-200",
-            gymTag: "📖 Cursada de Tarde",
-            title: "Segunda parte de clases y regreso",
-            desc: "Fin de cursada a las 16:00 hs. Vuelta a casa, merienda y repaso digestivo."
+            gymTag: isColoniaSeason ? "☀️ Colonia (13:30–17:30)" : "🔥 Día 3 Piernas",
+            title: isColoniaSeason ? "Colonia (13:30–17:30 hs)" : "Glúteo B & Aumento de Piernas",
+            desc: "Recuperá con carbos limpios + proteína después de entrenar piernas."
           },
           noche: {
             badgeColor: "bg-purple-100/90 text-purple-800 border-purple-200",
-            gymTag: "💤 Sueño Reparador",
-            title: "Noche tranquila antes de clínica",
-            desc: "Cena liviana, celu lejos y a dormir temprano. Mañana salís a las 12:00 hs."
+            gymTag: "🌙 Mitad de Semana ✓",
+            title: isDecClinics ? "Dejar ambo y caja listos si mañana tenés Ciru" : "Mitad de semana adentro",
+            desc: "Cena liviana y a dormir temprano para encarar el jueves fresca."
           }
         },
         4: { // Jueves
           manana: {
-            badgeColor: "bg-rose-100/90 text-rose-800 border-rose-200",
-            gymTag: "🩺 Clínica (Sale 12:00 hs)",
-            title: "Clínica Matutina en Odontología",
-            desc: "Práctica clínica y atención. ¡Termina a las 12:00 hs puntual! Regreso a casa 12:45 hs."
+            badgeColor: isDecClinics ? "bg-teal-100/90 text-teal-800 border-teal-200" : "bg-pink-100/90 text-pink-800 border-pink-200",
+            gymTag: isDecClinics ? "🩺 Clínica Cirugía" : "✨ Día 4: Torso B",
+            title: isDecClinics ? "Mañana de Clínica en Cirugía (Tope)" : "Mañana libre & Gym Día 4 (Torso B)",
+            desc: isDecClinics
+              ? "Cada paciente te acerca a cerrar el tope de Cirugía. Al salir, siesta corta y Torso B."
+              : "Jalón neutro, Remo pecho apoyado, Vuelos polea y 25m cinta en Fiter Almagro."
           },
           mediodia: {
             badgeColor: "bg-purple-100/90 text-purple-800 border-purple-200",
-            gymTag: "💤 Siesta Sagrada",
-            title: "Almuerzo y siesta reparadora",
-            desc: "Siesta corta de 25 min para bajar el cortisol de la clínica y recargar la cabeza."
+            gymTag: isDecClinics ? "💤 Power Nap" : "✨ Torso B",
+            title: isDecClinics ? "Almuerzo & Siesta reparadora (25m)" : "Mediodía tranquilo en casa",
+            desc: "Recuperá la cabeza antes del entrenamiento de Torso B (o turno de colonia)."
           },
           tarde: {
-            badgeColor: "bg-amber-100/90 text-amber-800 border-amber-200",
-            gymTag: "🔥 Gym Día 3: Glúteo B & Piernas",
-            title: "Prensa 100kg, Búlgara y Piernas",
-            desc: "Bloque de estudio sereno con mate y sesión potente en Fiter (o tarde libre en casa)."
+            badgeColor: "bg-pink-100/90 text-pink-800 border-pink-200",
+            gymTag: "✨ Día 4: Torso B + Cinta",
+            title: isColoniaSeason ? "Colonia (13:30–17:30 hs)" : "Gym Día 4: Torso B + 25m Cinta",
+            desc: "Espalda fina, hombros y 25 min de caminata inclinada en Almagro."
           },
           noche: {
             badgeColor: "bg-emerald-100/90 text-emerald-800 border-emerald-200",
-            gymTag: "✨ Cuerpo en calma",
-            title: "Jueves cumplido con éxito",
-            desc: "La jornada más demandante ya pasó. Cena rica, mente en paz y a descansar."
+            gymTag: "✨ Casi Finde",
+            title: "Jueves cumplido",
+            desc: "Mañana cerramos la semana con Día 5 Glúteo C en Almagro."
           }
         },
         5: { // Viernes
           manana: {
             badgeColor: "bg-emerald-100/90 text-emerald-800 border-emerald-200",
-            gymTag: "🎓 Cierre Cursada (12:00 hs)",
-            title: "Última cursada matutina (sale 12h)",
-            desc: "Terminás al mediodía y arranca el fin de semana académico. Creatina tomada y energía alta."
-          },
-          mediodia: {
-            badgeColor: "bg-pink-100/90 text-pink-800 border-pink-200",
-            gymTag: "💤 Siesta Reconfortante",
-            title: "Fin de cursada & Siesta post-almuerzo",
-            desc: "Almuerzo rico de mamá y siesta rápida para sacarte el cansancio semanal."
+            gymTag: "👑 Día 5: Glúteo C (Almagro)",
+            title: isDecClinics ? "Clínica puntual (si toca) / Gym Día 5" : "Viernes: Cierre con Día 5 Glúteo C",
+            desc: "Kas/Hip Thrust máq, Smith pies adelantados, Hiperextensiones, Seated Curl y Abductores 65kg en Almagro."
           },
           tarde: {
-            badgeColor: "bg-pink-100/90 text-pink-800 border-pink-200",
-            gymTag: "✨ Gym Día 4: Torso B + Cardio",
-            title: "Torso B + 25 min cinta inclinada",
-            desc: "Segunda frecuencia de espalda y hombros V-Taper + cardio caminata inclinada."
+            badgeColor: "bg-rose-100/90 text-rose-800 border-rose-200",
+            gymTag: isColoniaSeason ? "☀️ Colonia (13:30–17:30)" : "👑 Día 5 & Finde",
+            title: isColoniaSeason ? "Colonia (13:30–17:30 hs)" : "Última sesión de la semana en Almagro",
+            desc: "5/5 días completos: te ganaste un fin de semana de descanso total."
           },
           noche: {
             badgeColor: "bg-rose-100/90 text-rose-800 border-rose-200",
-            gymTag: "💖 ¡Sin Alarma Mañana!",
-            title: "¡Cero alarma para el sábado!",
-            desc: "Semana de Odonto liquidada con éxito. Cena rica, series, relax y dormir hasta la hora que quieras."
+            gymTag: "💖 ¡Finde Libre!",
+            title: "¡Semana 5/5 cerrada y sin alarma mañana!",
+            desc: "Cena rica, relax total y a disfrutar el fin de semana."
           }
         },
         6: { // Sábado
           manana: {
             badgeColor: "bg-purple-100/90 text-purple-800 border-purple-200",
-            gymTag: "👑 Día 5 con Naza en Fiter",
-            title: "Día 5 Glúteo C (Forma de P) en Pareja",
-            desc: "Despertar natural, desayuno sin reloj y entreno juntos: Kas Bridge, Hack Inversa y cardio."
+            gymTag: "🧘‍♀️ Descanso Muscular",
+            title: "Sábado de despertar natural & Relax",
+            desc: "Desayuno tranquilo con tus 5g de creatina. El músculo crece descansando después de entrenar Lun–Vie."
           },
           tarde: {
             badgeColor: "bg-amber-100/90 text-amber-800 border-amber-200",
-            gymTag: "🥑 Almuerzo & Paseos",
-            title: "Tarde de paseos y disfrute",
-            desc: "Almuerzo rico en pareja, charlar, merendar rico y despejar la cabeza 100% sin culpa."
+            gymTag: "🌸 Paseo & Disfrute",
+            title: "Tarde libre de verano",
+            desc: "Disfrutar, hidratarse y descansar la cabeza 100% sin culpa."
           },
           noche: {
             badgeColor: "bg-rose-100/90 text-rose-800 border-rose-200",
-            gymTag: "🌸 Ocio sin Culpa",
-            title: "Disfrutar y desconectar",
-            desc: "Noche de pelis, salidas o mimos. Cuidarse y pasarla lindo."
+            gymTag: "🥂 Ocio 80/20",
+            title: "Noche linda con Naza",
+            desc: "Cena rica y descanso sin reloj."
           }
         },
         0: { // Domingo
           manana: {
             badgeColor: "bg-amber-100/90 text-amber-800 border-amber-200",
-            gymTag: "🧘‍♀️ Descanso Pleno",
-            title: "Domingo de paz & mate",
-            desc: "Desayuno tranquilo, mate o café sin apuro. Día de recargar energías al 100%."
+            gymTag: todayK === '2026-12-13' ? "💍 ¡Hoy Casamiento!" : "🧘‍♀️ Descanso Pleno",
+            title: todayK === '2026-12-13' ? "¡Hoy es el gran día del casamiento! ✨" : "Domingo de paz & mate",
+            desc: todayK === '2026-12-13'
+              ? "Hidratate bien, disfrutá cada segundo y brillá como nunca 🌸🤍"
+              : "Desayuno tranquilo, creatina 5g y descanso pleno para arrancar mañana."
           },
           tarde: {
             badgeColor: "bg-teal-100/90 text-teal-800 border-teal-200",
             gymTag: "🌿 Cero Estrés",
-            title: "Tarde tranquila en casa",
-            desc: "Almuerzo en familia, siesta reconfortante y desconexión de cualquier estrés."
+            title: "Tarde serena",
+            desc: "Descanso en familia o en pareja recargando energía."
           },
           noche: {
             badgeColor: "bg-indigo-100/90 text-indigo-800 border-indigo-200",
-            gymTag: "✨ Repaso Sereno de Finales",
-            title: "Planificación tranquila de la semana",
-            desc: "Lectura serena para el Final de Preclínica del 10/11 y dejar todo listo para el lunes."
+            gymTag: "🎒 Preparar Lun Día 1",
+            title: "Dejar bolso listo para mañana (Día 1)",
+            desc: "Calza, auris, botella de agua y creatina listos para arrancar la semana en Fiter Almagro."
           }
         }
       };
 
-      const dayData = focusData[day] || focusData[2];
+      const dayData = focusData[day] || focusData[1];
       const info = dayData[phase] || dayData['tarde'];
 
       return {
@@ -2443,7 +2456,7 @@ REGLAS DE COHERENCIA NOVIEMBRE:
     function computeTomorrowGymPlan(now = new Date()) {
       const tom = new Date(now.getTime() + 24 * 60 * 60 * 1000);
       const tomDow = tom.getDay(); // 0 Sun .. 6 Sat
-      const wk = gymV2State?.activeWeek || 'sem3';
+      const wk = gymV2State?.activeWeek || 'sem1';
       const compWk = gymV2Completed?.[wk] || {};
       const allDays = ['dia1', 'dia2', 'dia3', 'dia4', 'dia5'];
       const pending = allDays.filter(d => !compWk[d]?.completed);
@@ -2451,16 +2464,10 @@ REGLAS DE COHERENCIA NOVIEMBRE:
       if (pending.length === 0) {
         return { shouldTrain: false, label: 'Semana 5/5 completa (descanso)' };
       }
-      if (tomDow === 6 && pending.includes('dia5')) {
-        return { shouldTrain: true, dayKey: 'dia5', label: 'Día 5 (Glúteo C "Forma de P") con Naza', branch: 'cid' };
+      if (tomDow === 0 || tomDow === 6) {
+        return { shouldTrain: false, label: 'Finde de descanso y recuperación muscular' };
       }
-      if (tomDow === 0) {
-        if (pending.includes('dia5')) {
-          return { shouldTrain: true, dayKey: 'dia5', label: 'Día 5 (Glúteo C "Forma de P") con Naza', branch: 'cid' };
-        }
-        return { shouldTrain: false, label: 'Domingo de descanso pleno' };
-      }
-      const lowerSet = ['dia1', 'dia3', 'dia5'];
+
       const trainedLowerToday = !!(gymBridgeToday?.trainedToday && gymBridgeToday?.isLowerBody);
       if (trainedLowerToday) {
         const torsoPick = pending.find(d => d === 'dia2' || d === 'dia4');
@@ -2468,21 +2475,22 @@ REGLAS DE COHERENCIA NOVIEMBRE:
           const nm = torsoPick === 'dia2' ? 'Día 2 (Torso A + 20m Cinta)' : 'Día 4 (Torso B + 25m Cinta)';
           return { shouldTrain: true, dayKey: torsoPick, label: nm, branch: 'almagro' };
         }
-        return { shouldTrain: false, label: 'Descanso de piernas (hoy entrenaste tren inferior)' };
       }
-      const firstPick = pending[0];
+
+      const weekdayOrder = { 1: 'dia1', 2: 'dia2', 3: 'dia3', 4: 'dia4', 5: 'dia5' };
+      const pick = pending.includes(weekdayOrder[tomDow]) ? weekdayOrder[tomDow] : pending[0];
       const names = {
         dia1: 'Día 1 (Glúteo A & Isquios + Cinta)',
         dia2: 'Día 2 (Torso A + 20m Cinta)',
         dia3: 'Día 3 (Glúteo B & Piernas)',
         dia4: 'Día 4 (Torso B + 25m Cinta)',
-        dia5: 'Día 5 (Glúteo C con Naza)'
+        dia5: 'Día 5 (Glúteo C "Forma de P" Almagro)'
       };
       return {
         shouldTrain: true,
-        dayKey: firstPick,
-        label: names[firstPick] || firstPick,
-        branch: firstPick === 'dia5' ? 'cid' : 'almagro'
+        dayKey: pick,
+        label: names[pick] || pick,
+        branch: 'almagro'
       };
     }
 
@@ -2503,15 +2511,14 @@ REGLAS DE COHERENCIA NOVIEMBRE:
       if (tomorrowExam) {
         items.push({ id: 'examen', icon: '📄', label: `DNI, libreta y lapiceras listas para: ${tomorrowExam.titulo}` });
       }
-      if (/clínica|clinica|periodoncia|cirugía|cirugia/.test(blocksTxt)) {
-        items.push({ id: 'clinica', icon: '🩺', label: 'Ambos limpios, barbijos/cofia y caja de instrumental / guantes' });
+      if (tomDateKey <= '2026-12-20' && /clínica|clinica|cirugía|cirugia/.test(blocksTxt)) {
+        items.push({ id: 'clinica', icon: '🩺', label: 'Ambos limpios, barbijos/cofia y caja de Cirugía (por las dudas)' });
       }
-      if (/cursada/.test(blocksTxt)) {
-        items.push({ id: 'taper', icon: '🍱', label: 'Táper proteico + fruta/snack anti-ansiedad para la facu' });
+      if (tomDateKey >= '2027-01-04' && tom.getDay() >= 1 && tom.getDay() <= 5) {
+        items.push({ id: 'colonia', icon: '☀️', label: 'Mochila Colonia (13:30–17:30): protector, gorra, vianda liviana y botellita' });
       }
       if (gymPlan.shouldTrain) {
-        const sedeStr = gymPlan.branch === 'cid' ? 'Fiter Cid con Naza' : 'Fiter Almagro';
-        items.push({ id: 'gym', icon: '👟', label: `Bolso Gym (${sedeStr}): calza, medias, botellita y auris — ${gymPlan.label}` });
+        items.push({ id: 'gym', icon: '👟', label: `Bolso Gym (Fiter Almagro): calza, medias, botellita y auris — ${gymPlan.label}` });
       }
       items.push({ id: 'creatina', icon: '✨', label: 'Dejar a mano 5g creatina para el desayuno' });
       items.push({ id: 'botella', icon: '💧', label: gymPlan.shouldTrain ? 'Botella de agua preparada (mañana objetivo 3.0 L)' : 'Botella de agua preparada (objetivo 2.5 L)' });
@@ -3327,13 +3334,13 @@ REGLAS DE TONO Y ESTILO:
 1. Llámala "Caritas" o "Male" con dulzura natural. NUNCA la llames "reina" ni uses frases acartonadas como "mensaje con amor".
 2. Saludo según el momento del día: ${slotGreetingRule}
 3. Si hoy tiene parcial o médico agendado, dale apoyo y motivación máxima (si ya pasó, preguntale cómo le fue).
-4. Menciona algo clave de su día real según el cronograma (si es lunes su cursada de 10 hs, si es martes su preclínica a las 8:00 hs y su jornada completa afuera con su táper, si es miércoles su cursada y guardia para fichar paciente, si es jueves su clínica de cirugía con paciente y su power nap sagrada, si es viernes su cursada que termina al mediodía, si es fin de semana su descanso y gym en pareja). Si ya es tarde o noche, preguntale cómo estuvo o cómo lo vivió.
+4. Menciona con naturalidad el momento real que vive Male (vacaciones de verano / cierre de año tras haber metido todos los finales pesados, esquema Lunes a Viernes en Fiter Almagro, clínicas puntuales de Cirugía en diciembre hasta cerrar tope, o colonia de 13:30–17:30 hs desde el 04/01). Si ya es tarde o noche, preguntale cómo estuvo su día.
 5. Si hay una victoria reciente o algo de lo que haya hablado días anteriores, hacé una mención linda, orgullosa y motivadora sobre eso respetando la temporalidad exacta indicada.
 6. Hidratación y Creatina: Recordale sus 5g de creatina (Día ${creatineDay}) y seguir con la botellita de agua adaptado al momento actual.
-7. Si hoy es día de gym o día previo, recuérdale con entusiasmo y claridad su sesión o su descanso planificado.
+7. Si hoy es día de gym o día previo, recuérdale con entusiasmo y claridad su sesión en Fiter Almagro o su descanso de finde.
 8. Si tiene pacientes de clínica agendados para hoy o mañana con avisos pendientes, recuérdale con dulzura enviarles el WhatsApp desde su gestor de pacientes de la app para asegurar su presencia y sillón.
 9. Mantén el mensaje en 2 o 3 párrafos cortos y agradables (máximo 120 palabras), con emojis lindos y sutiles (🌸, ✨, 🤍, 🩺, 🏋️‍♀️, 🥑). Que sea un placer leerlo al abrir la app.
-10. PROTOCOLO SINUSITIS / SALUD Y ORGULLO DE NAZA: Si anoche o recientemente Male estuvo angustiada o con sinusitis/congestión, priorizá preguntarle con infinito cariño cómo se siente. Recordale que no está sola en este tirón: Naza pensó esta app para cuidarle la espalda en cada momento y está profundamente orgulloso de ella. Con los números de Cirugía y Estomato los tiempos dan de sobra y el foco es desinflamar la cabeza sin culpa.
+10. FELICITACIÓN & RESPALDO DE NAZA: Recordale lo enorme que fue haber aprobado los finales pesados y que este verano es para disfrutar, ganar fuerza y estar tranquila, con Naza siempre respaldándola.
 `;
 
       const briefingTextInitial = await MaleCore.callGemini({
@@ -3357,33 +3364,33 @@ REGLAS DE TONO Y ESTILO:
           }
         } else {
           const morningFallbacks = {
-            lunes: `¡Buen día, Caritas! 🌸 Arrancamos una nueva semana con todo. Hoy tenés cursada larga en la Facu de Odonto, así que tomatelo con calma, paso a paso y con una hermosa sonrisa. Acordate de tus 5g de creatina (¡Día ${creatineDay}!) en el desayuno y de llevar tu botellita de agua. ¡Orgulloso de vos, a brillar hoy! ✨`,
-            martes: `¡Buen día, Caritas! 🌸 Martes de preclínica a las 8 en punto y cursada. Desayuná rico con tus 5g de creatina (Día ${creatineDay}), llevá tu botellita de agua para mantenerte bien hidratada todo el día afuera y disfrutá ese almuerzo de táper al mediodía con tus amigas. ¡Que tengas un día brillante en la facu, Male! 🤍✨🦷`,
-            miercoles: `¡Buen día, Caritas! 🌸 Mitad de semana. Hoy tenés cursada y al mediodía la guardia para fichar a tu paciente de mañana. Desayuná rico, sumá tus 5g de creatina del Día ${creatineDay} y acordate de tomar agua. ¡Vos podés con todo! ✨🩺`,
-            jueves: `¡Buen día, Caritas! 🌸 ¡Llegó el jueves de Clínica de Cirugía! Tené confianza plena en tus manos, tu talento y todo lo que sabés hacer. Después de la facu te espera ese almuerzo rico y tu Power Nap sagrada para recargar. ¡Muchos éxitos en la cirugía, vas a estar impecable! 🩺✨🤍`,
-            viernes: `¡Buen día, Caritas! 🌸 ¡Último tirón de cursada de la semana! Hoy salís al mediodía y ya se siente el finde. Arrancá con un desayuno súper nutritivo, tus 5g de creatina (Día ${creatineDay}) y botellita de agua a mano. ¡A disfrutar este viernes al máximo! 🎉✨`,
-            sabado: `¡Buen día, Caritas! 🌸 Sábado de despertar natural, sin alarmas ni corridas. Desayuná tranquila y a disfrutar el entrenamiento de hoy en pareja con Naza y todo el fin de semana sin culpas ni presiones. ¡Te merecés descansar y pasarla hermoso! 🤍✨`,
-            domingo: `¡Buen día, Caritas! 🌸 Domingo de desconexión absoluta, relax y mimarte un montón. Cero estrés por la facu hoy. Acordate de tu creatina del Día ${creatineDay} y de hidratarte bien. ¡Que tengas un día súper luminoso y lleno de paz! ✨🤍`
+            lunes: `¡Buen día, Caritas! 🌸 Arrancamos la semana con la cabeza liviana tras haber metido esos finales gigantes. Desayuná rico con tus 5g de creatina (¡Día ${creatineDay}!), agarrá tu botellita de agua y a disfrutar tu Día 1 (Glúteo A) en Almagro. ¡Orgulloso de vos, a brillar hoy! ✨`,
+            martes: `¡Buen día, Caritas! 🌸 Martes tranquilo sin presiones de cursada. Desayuná rico con tus 5g de creatina (Día ${creatineDay}), botellita de agua a mano y cuando quieras metemos ese Día 2 (Torso A + Cinta) mientras descansan las piernas. ¡Disfrutá tu día, Male! 🤍✨`,
+            miercoles: `¡Buen día, Caritas! 🌸 Mitad de semana. Desayuná bien con carbohidratos y tus 5g de creatina (Día ${creatineDay}), y a la hora que vayas a Almagro te espera Día 3 (Glúteo B & Piernas). ¡Vos podés con todo! ✨🍑`,
+            jueves: `¡Buen día, Caritas! 🌸 Jueves con toda la seguridad de siempre (si toca clínica de Cirugía hoy, a lucir tus manos mágicas, y después tu siesta sagrada). Sumá tu creatina del Día ${creatineDay} y agua; más tarde toca Día 4 (Torso B). ¡A romperla! 🩺✨🤍`,
+            viernes: `¡Buen día, Caritas! 🌸 ¡Viernes de cierre de semana! Arrancá con un desayuno rico, tus 5g de creatina (Día ${creatineDay}) y botellita de agua. Hoy cerramos los 5 días en Almagro con Día 5 (Glúteo C Forma de P) y arranca el finde libre. 🎉✨`,
+            sabado: `¡Buen día, Caritas! 🌸 Sábado de despertar natural, sin alarmas ni corridas. Después de entrenar en la semana, hoy toca descansar el músculo y disfrutar el finde con Naza sin presiones. ¡Te lo recontra ganaste! 🤍✨`,
+            domingo: `¡Buen día, Caritas! 🌸 Domingo de desconexión absoluta, relax y mimarte un montón. Creatina del Día ${creatineDay}, buena hidratación y cero estrés hoy. ¡Que tengas un día súper luminoso y lleno de paz! ✨🤍`
           };
 
           const afternoonFallbacks = {
-            lunes: `¡Buenas tardes, Caritas! ☀️ ¿Cómo viene esa cursada en la Facu de Odonto? Espero que la estés llevando con calma y paso a paso. Acordate de seguir hidratándote con la botellita de agua y, si aún no tomaste tus 5g de creatina (¡Día ${creatineDay}!), sumalos en tu merienda o al llegar. ¡Orgulloso de vos, a seguir brillando! ✨🤍`,
-            martes: `¡Buenas tardes, Caritas! ☀️ ¿Cómo te fue hoy en la preclínica y la cursada? Espero que hayas disfrutado el almuerzo de táper con tus amigas. Acordate de mantenerte bien hidratada y de tus 5g de creatina del Día ${creatineDay}. ¡Paso a paso que venís impecable, te mando un abrazo enorme! 🤍✨🦷`,
-            miercoles: `¡Buenas tardes, Caritas! ☀️ ¿Cómo estuvo esa cursada y la guardia del mediodía? Espero que hayas podido fichar todo bien para tu clínica. Acordate de tomar agüita, sumar tu creatina (Día ${creatineDay}) si quedó pendiente y bajar un cambio para la tarde. ¡Vos podés con todo! ✨🩺`,
-            jueves: `¡Buenas tardes, Caritas! ☀️ ¿Cómo salió esa Clínica de Cirugía hoy? Seguro brillaste con tus pacientes. Espero que disfrutes ese almuerzo rico y tu sagrada Power Nap para recargar pilas como te merecés. Acordate de tu hidratación y tu creatina (Día ${creatineDay}). ¡Orgullosísimo de vos! 🩺✨🤍`,
-            viernes: `¡Buenas tardes, Caritas! ☀️ ¡Oficialmente arrancó el fin de semana! Terminó la cursada de la facu y ahora toca distenderse, descansar y disfrutar. Si quedó pendiente la creatina (Día ${creatineDay}), tomala con una merienda rica, e hidratate bien. ¡A disfrutar la tarde y el finde con todo! 🎉✨`,
-            sabado: `¡Buenas tardes, Caritas! ☀️ ¿Cómo viene ese sábado de relax? Espero que estés pasando una tarde hermosa y descansando mucho. Si hoy entrenaron en pareja con Naza o tienen planes lindos, disfrutalo sin presiones. Acordate de tu creatina (Día ${creatineDay}) y de tomar agua. ¡Te merecés todo este descanso! 🤍✨`,
-            domingo: `¡Buenas tardes, Caritas! ☀️ ¿Cómo va ese domingo de relax absoluto? Desconectá la cabeza de la facu y disfrutá mimarte mucho hoy. Acordate de tus 5g de creatina (Día ${creatineDay}) y de hidratarte bien. ¡Que sigas teniendo una tarde hermosa y llena de paz! ✨🤍`
+            lunes: `¡Buenas tardes, Caritas! ☀️ ¿Cómo arrancaste el lunes? Ya sea que hayas metido Día 1 a la mañana o estés por ir ahora, acordate de seguir hidratándote y sumar tus 5g de creatina (¡Día ${creatineDay}!). ¡Orgulloso de vos siempre! ✨🤍`,
+            martes: `¡Buenas tardes, Caritas! ☀️ ¿Cómo viene este martes? Disfrutá el aire de verano sin cursada pesada, seguí con tu botellita de agua y chequeá tu creatina del Día ${creatineDay}. ¡Paso a paso que venís impecable! 🤍✨`,
+            miercoles: `¡Buenas tardes, Caritas! ☀️ ¿Cómo va esa mitad de semana? Acordate de tomar agüita, reponer bien si hiciste piernas hoy y sumar tu creatina (Día ${creatineDay}) si quedó pendiente. ¡Vos podés con todo! ✨🔥`,
+            jueves: `¡Buenas tardes, Caritas! ☀️ ¿Cómo viene este jueves? Si estuviste en Cirugía, espero que te regales tu siesta corta reparadora. Acordate de tu hidratación, creatina (Día ${creatineDay}) y tu sesión de Torso B cuando te acomodes. ✨🤍`,
+            viernes: `¡Buenas tardes, Caritas! ☀️ ¡Ya se siente el fin de semana! Espero que estés pasando una linda tarde; si ya cerraste Día 5 en el gym o vas en un rato, disfrutalo muchísimo y después a descansar. 🎉✨`,
+            sabado: `¡Buenas tardes, Caritas! ☀️ ¿Cómo viene ese sábado de descanso? Espero que estés pasando una tarde hermosa y recargando pilas. Acordate de tu creatina (Día ${creatineDay}) y de tomar agua. ¡Te merecés todo este relax! 🤍✨`,
+            domingo: `¡Buenas tardes, Caritas! ☀️ ¿Cómo va ese domingo de relax absoluto? Disfrutá mimarte mucho hoy, hidratarte bien y tomar tus 5g de creatina (Día ${creatineDay}). ¡Que sigas teniendo una tarde llena de paz! ✨🤍`
           };
 
           const nightFallbacks = {
-            lunes: `¡Buenas noches, Caritas! 🌙 Llegó el momento de cerrar el lunes y bajar un cambio después de la cursada larga. Cená rico, descansá bien la mente y acordate de chequear si tomaste tu creatina (Día ${creatineDay}) y tu botellita de agua. ¡Excelente inicio de semana, a dormir profundo! ✨🤍`,
-            martes: `¡Buenas noches, Caritas! 🌙 Tremendo martes de preclínica y cursada que dejás atrás. Desconectá de la facu, cená rico y dejate mimar. Si no tomaste tu creatina (Día ${creatineDay}), sumala antes de acostarte. ¡A descansar que te lo súper ganaste hoy! 🤍✨`,
-            miercoles: `¡Buenas noches, Caritas! 🌙 Mitad de semana superada. Descomprimí, relajá el cuerpo y dejá todo listo con calma. Que descanses hermoso esta noche para arrancar con toda la energía mañana. ¡Te quiero y estoy muy orgulloso de vos! 🩺✨`,
-            jueves: `¡Buenas noches, Caritas! 🌙 Cerrando un gran jueves de Cirugía. Espero que hayas podido descansar con esa Power Nap y que la noche sea de desconexión total. Cená rico y a dormir en paz sabiendo que diste lo mejor. ¡Sos enorme, Caritas! 🤍✨`,
-            viernes: `¡Buenas noches, Caritas! 🌙 ¡Viernes a la noche en casa y el finde recién empieza! Cero alarmas mañana, cero corridas. Disfrutá de una rica cena, relax total y una noche reparadora. ¡A descansar y disfrutar el finde al máximo! 🎉🤍`,
-            sabado: `¡Buenas noches, Caritas! 🌙 Cerrando un sábado hermoso de relax y entrenamiento. A descansar sin horarios ni presiones para mañana seguir recargando energías. ¡Que descanses súper lindo, Caritas! ✨🤍`,
-            domingo: `¡Buenas noches, Caritas! 🌙 Domingo en su tramo final. Todo en orden y listo para una gran semana. Cená liviano, hidratate bien y a dormir bien abrigada y tranquila sabiendo que tenés todo bajo control. ¡Mañana arrancamos con todo, te adoro! 🌸✨🤍`
+            lunes: `¡Buenas noches, Caritas! 🌙 Llegó el momento de cerrar el lunes tranquila. Cená rico para recuperar el cuerpo, chequeá tu creatina (Día ${creatineDay}) y agua, y a dormir profundo. ✨🤍`,
+            martes: `¡Buenas noches, Caritas! 🌙 Otro gran día adentro. Desconectá, cená rico y dejate mimar. Si no tomaste tu creatina (Día ${creatineDay}), sumala hoy. ¡A descansar que venís genial! 🤍✨`,
+            miercoles: `¡Buenas noches, Caritas! 🌙 Mitad de semana superada. Descomprimí, relajá el cuerpo y dormí hermoso esta noche para amanecer fresca mañana. ¡Te quiero y estoy muy orgulloso de vos! ✨🤍`,
+            jueves: `¡Buenas noches, Caritas! 🌙 Cerrando un gran jueves. Bajá las revoluciones, cená rico y a dormir en paz sabiendo que mañana ya cierra la semana. ¡Sos enorme, Caritas! 🤍✨`,
+            viernes: `¡Buenas noches, Caritas! 🌙 ¡Viernes a la noche y cero alarmas mañana! Disfrutá de una rica cena, relax total y una noche reparadora. ¡A disfrutar el finde al máximo! 🎉🤍`,
+            sabado: `¡Buenas noches, Caritas! 🌙 Cerrando un sábado hermoso de descanso y disfrute. A dormir sin horarios ni presiones. ¡Que descanses súper lindo, Caritas! ✨🤍`,
+            domingo: `¡Buenas noches, Caritas! 🌙 Domingo en su tramo final. Todo en orden y listo para arrancar otra gran semana de verano. Cená rico, hidratate y a dormir tranquila. 🌸✨🤍`
           };
 
           if (slot === 'noche') {
@@ -4242,7 +4249,7 @@ REGLAS DE TONO Y ESTILO:
 
         const pendientes = list.filter(p => p.fecha >= today && p.estado !== 'cancelado');
         if (pendientes.length === 0) {
-          return `PACIENTES DE CLÍNICA ODONTOLÓGICA DE MALE:\n- NO hay pacientes agendados en la app para hoy (${todayName}) ni para mañana (${tomorrowName}).\n(PROHIBIDO inventar o asumir pacientes o turnos odontológicos. Male solo atiende pacientes cuando figuran explícitamente en esta lista; los martes por ejemplo tiene Preclínica/cursada y los jueves Cirugía con sus pacientes agendados).`;
+          return `PACIENTES DE CLÍNICA ODONTOLÓGICA DE MALE:\n- NO hay pacientes agendados en la app para hoy (${todayName}) ni para mañana (${tomorrowName}).\n(PROHIBIDO inventar o asumir pacientes o turnos odontológicos. Male solo atiende pacientes cuando figuran explícitamente en esta lista; en diciembre le quedan solo clínicas puntuales de Cirugía los jueves/viernes hasta llegar al tope).`;
         }
         
         let avisosUrgentes = [];
