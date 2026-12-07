@@ -100,10 +100,10 @@
         <!-- Collapsible Meso + Week Sub-bar (~36px closed) -->
         <div class="bg-zinc-900/90 border border-zinc-800 rounded-2xl px-3 py-1.5 flex items-center justify-between gap-2 min-h-[36px]">
           <button type="button" onclick="toggleDrawer('week-pills-drawer')" class="flex items-center gap-1.5 text-left min-w-0 flex-1 py-0.5">
-            <span id="header-meso-title" class="text-[11px] font-black uppercase tracking-wide text-rose-400 whitespace-nowrap">MESO 2</span>
+            <span id="header-meso-title" class="text-[11px] font-black uppercase tracking-wide text-rose-400 whitespace-nowrap">MESO 3</span>
             <span class="text-zinc-600">·</span>
-            <span id="header-week-short" class="text-xs font-black text-white whitespace-nowrap">Sem 3</span>
-            <span id="header-rir-pill" class="text-[11px] font-extrabold px-1.5 py-0.5 rounded-md bg-rose-500/15 text-rose-300 border border-rose-500/30 whitespace-nowrap">RIR 1</span>
+            <span id="header-week-short" class="text-xs font-black text-white whitespace-nowrap">Sem 1</span>
+            <span id="header-rir-pill" class="text-[11px] font-extrabold px-1.5 py-0.5 rounded-md bg-rose-500/15 text-rose-300 border border-rose-500/30 whitespace-nowrap">RIR 3</span>
             <span class="text-[11px] text-zinc-400">▾</span>
           </button>
           <span id="week-progress-count" class="text-[11px] font-black text-emerald-300 bg-zinc-950 border border-zinc-800 px-2 py-0.5 rounded-lg tabular-nums shrink-0">0/5</span>
@@ -550,7 +550,7 @@
     const daysBetweenDateKeys = MaleCore.daysBetweenDateKeys;
 
     // ==========================================
-    // 2. MESOCICLO 2 — RP HYPERTROPHY STRUCTURE
+    // 2. MESOCICLO 3 — RP HYPERTROPHY STRUCTURE (LUNES A VIERNES)
     // ==========================================
     const RP_WEEKS = {
       sem1: { key: 'sem1', num: 1, short: 'Sem 1', rir: 'RIR 3', rirNum: 3, desc: 'Semana 1: Calibración técnica & cargas base (3 en reserva)' },
@@ -564,7 +564,7 @@
       dia1: {
         key: 'dia1',
         shortLabel: 'Día 1',
-        dayHint: 'Martes',
+        dayHint: 'Lunes',
         emoji: '🍑',
         title: 'Glúteo A (Proyección) & Isquios',
         subtitle: 'Acortamiento pesado primero + cadena posterior + polo superior',
@@ -665,7 +665,7 @@
       dia2: {
         key: 'dia2',
         shortLabel: 'Día 2',
-        dayHint: 'Mié / Lun',
+        dayHint: 'Martes',
         emoji: '🦋',
         title: 'Torso A Express (V-Taper & Core)',
         subtitle: 'Espalda definida + hombros que achican cintura + abdomen plano',
@@ -810,7 +810,7 @@
       dia3: {
         key: 'dia3',
         shortLabel: 'Día 3',
-        dayHint: 'Jueves',
+        dayHint: 'Miércoles',
         emoji: '🔥',
         title: 'Glúteo B & Aumento de Piernas',
         subtitle: 'Estiramiento profundo + piernas torneadas + patada diagonal 30°',
@@ -933,7 +933,7 @@
       dia4: {
         key: 'dia4',
         shortLabel: 'Día 4',
-        dayHint: 'Viernes',
+        dayHint: 'Jueves',
         emoji: '✨',
         title: 'Torso B Express (V-Taper & Hombros) + Cinta',
         subtitle: 'Espalda fina + hombros redondeados + 20-25 min cinta inclinada (cero tríceps ni crunchs)',
@@ -1034,84 +1034,65 @@
       dia5: {
         key: 'dia5',
         shortLabel: 'Día 5',
-        dayHint: 'Finde',
+        dayHint: 'Viernes',
         emoji: '👑',
-        title: 'Glúteo C ("Forma de P") & Piernas con Naza',
-        subtitle: 'Hip Thrust Máq. Cid + Extensión + Sentadilla + Isquios + Abductores',
-        duration: '55 min + Cardio juntos',
-        cardioDefault: { required: true, minutes: 15, desc: '15-20 min Cinta Inclinada o Bici charlando en pareja' },
+        title: 'Glúteo C ("Forma de P") & Piernas',
+        subtitle: 'Kas Pausa 2s + Smith Glúteo + Bisagra + Cuád/Isquios + Polo Alto (Almagro)',
+        duration: '50-55 min + 15m Cinta',
+        cardioDefault: { required: true, minutes: 15, desc: 'Caminata en Cinta Inclinada (Pendiente 8-10% • 4.5-5.0 km/h)' },
         exercises: [
           {
             id: 'd5_kas',
-            nombre: 'Hip Thrust en Máquina (o Kas Bridge)',
-            musculo: 'Glúteo Mayor (Rango Completo & Volumen)',
+            nombre: 'Kas Glute Bridge / Hip Thrust en Máquina (Pausa 2s)',
+            musculo: 'Glúteo Mayor Superior (Acortamiento & Pausa)',
             series: 3,
-            baseKg: '40',
+            baseKg: '25',
             unit: 'kg',
-            metaReps: [15, 13, 11],
+            metaReps: [14, 13, 12],
             repRange: [11, 15],
             restSec: 150,
-            warmup: '1x10 liviano (20 kg) ➔ 1x6 intermedio (30 kg) antes de las series efectivas.',
+            warmup: '1x10 liviano (12-15 kg) ➔ 1x6 intermedio (20 kg) antes de las series efectivas.',
             steps: [
-              '💡 Tip Fiter Cid Campeador: la máquina tiene un rango de movimiento excelente. Aprovechá a bajar bien profundo con control.',
+              'En la máquina de Hip Thrust de Fiter Almagro (25-30 kg), hacé foco en el tercio superior (estilo Kas) para aislar glúteo sin fatigar piernas.',
               'Empujá desde los talones haciendo retroversión pélvica (metiendo la cola) arriba del todo.',
-              'Sostené 1 segundo clavado arriba apretando glúteo a repeticiones altas (11-15 reps).'
+              'Sostené 2 segundos clavados arriba apretando glúteo en cada repetición sin arquear la cintura.'
             ],
-            videoQuery: 'hip thrust en maquina tecnica correcta gluteos',
+            videoQuery: 'kas glute bridge tecnica correcta gluteos',
             alternativas: [
-              { nombre: 'Kas Glute Bridge en Smith o Barra', baseKg: '50', nota: 'Recorrido corto solo arriba.' },
-              { nombre: 'Hip Thrust con Barra Libre', baseKg: '55', nota: 'Con almohadilla y banco.' }
-            ]
-          },
-          {
-            id: 'd5_ext_prep',
-            nombre: 'Extensión de Cuádriceps (Sede Cid Campeador)',
-            musculo: 'Cuádriceps & Firmeza de Pierna',
-            series: 2,
-            baseKg: '32',
-            unit: 'kg',
-            metaReps: [10, 9],
-            repRange: [9, 12],
-            restSec: 75,
-            warmup: '1x8 suave con 18 kg para lubricar la rótula.',
-            steps: [
-              '💡 Nota Fiter Cid Campeador: la polea/palanca se siente más pesada que en Almagro. 32 kg acá equivalen a ~36 kg de Almagro.',
-              'Extendé arriba apretando 1s y frená 2s completos la bajada cuidando la rodilla.'
-            ],
-            videoQuery: 'extension de cuadriceps en maquina tecnica correcta',
-            alternativas: [
-              { nombre: 'Prensa 45° Liviana Bombeo', baseKg: '60', nota: '2 x 14 controladas.' }
+              { nombre: 'Kas Glute Bridge Guiado en Smith', baseKg: '45', nota: 'Recorrido corto solo arriba con pausa de 2s en contracción máxima.' },
+              { nombre: 'Puente de Glúteos con Mancuerna Pesada en Banco', baseKg: '24', nota: 'Opción ágil si la máquina y la Smith están ocupadas.' }
             ]
           },
           {
             id: 'd5_hack_inv',
-            nombre: 'Sentadilla en Smith / Barra (20 kg x lado)',
-            musculo: 'Glúteo Mayor & Piernas Firmes',
+            nombre: 'Sentadilla Guiada en Smith (Pies Adelantados — Glúteo)',
+            musculo: 'Glúteo Mayor en Estiramiento & Piernas',
             series: 3,
-            baseKg: '20',
+            baseKg: '15',
             unit: 'kg x lado',
-            metaReps: [10, 10, 10],
+            metaReps: [10, 10, 9],
             repRange: [8, 12],
             restSec: 150,
-            warmup: '1x8 sin discos ➔ 1x5 con 10 kg por lado.',
+            warmup: '1x8 sin discos ➔ 1x5 con 10 kg por lado midiendo la distancia de los pies.',
             steps: [
-              'Pies a ancho de hombros, bajada profunda y controlada llevando cadera atrás.',
-              'Empujá firme con los talones manteniendo espalda neutra y abdomen apretado.'
+              'Ubicá los pies medio paso adelante de la línea de la barra a ancho de hombros (saca carga de rodilla y enfoca el glúteo).',
+              'Bajá lento y profundo llevando la cadera atrás y manteniendo espalda neutra.',
+              'Empujá firme con los talones sintiendo el estiramiento completo (15 a 20 kg por lado).'
             ],
-            videoQuery: 'sentadilla guiada en smith gluteos piernas tecnica',
+            videoQuery: 'sentadilla en smith pies adelantados gluteos tecnica',
             alternativas: [
-              { nombre: 'Sentadilla Hack Inversa', baseKg: '15', nota: '15 kg por lado.' },
-              { nombre: 'Prensa Inclinada 45° Pies Altos', baseKg: '100', nota: '100 kg marca sólida.' }
+              { nombre: 'Prensa Inclinada 45° (Pies Altos y Anchos)', baseKg: '100', nota: 'Pies altos en la plataforma para estirar glúteo profundo sin usar Smith.' },
+              { nombre: 'Step-Up en Cajón con Mancuerna y Apoyo', baseKg: '10', nota: 'Subida controlada empujando 100% con el talón de arriba.' }
             ]
           },
           {
             id: 'd5_hiperext',
-            nombre: 'Hiperextensiones a 45° con Disco',
+            nombre: 'Hiperextensiones a 45° con Disco (Foco Glúteo)',
             musculo: 'Unión Isquio-Glútea & Cadena Posterior',
             series: 3,
             baseKg: '10',
             unit: 'kg disco',
-            metaReps: [15, 15, 14],
+            metaReps: [15, 14, 14],
             repRange: [12, 16],
             restSec: 90,
             warmup: 'Directo a series efectivas.',
@@ -1122,29 +1103,50 @@
             ],
             videoQuery: 'hiperextensiones 45 grados enfocadas en gluteo',
             alternativas: [
-              { nombre: 'Pull-Through en Polea Baja con Soga', baseKg: '25', nota: 'Bisagra horizontal pura para glúteo.' },
-              { nombre: 'Buenos Días con Mancuerna al Pecho', baseKg: '16', nota: 'Bisagra controlada.' }
+              { nombre: 'Pull-Through en Polea Baja con Soga', baseKg: '23', nota: 'De espaldas a la polea baja: bisagra horizontal pura para glúteo.' },
+              { nombre: 'RDL / Buenos Días con Mancuernas', baseKg: '14', nota: '14 kg por mano bajando controlado en 3 segundos.' }
+            ]
+          },
+          {
+            id: 'd5_ext_prep',
+            nombre: 'Sillón de Extensión de Cuádriceps (Control 2s)',
+            musculo: 'Cuádriceps & Firmeza de Pierna',
+            series: 2,
+            baseKg: '32',
+            unit: 'kg',
+            metaReps: [12, 11],
+            repRange: [10, 14],
+            restSec: 75,
+            warmup: '1x8 suave con 20 kg para lubricar la rótula.',
+            steps: [
+              'Alineá la rodilla con el eje circular de la máquina y agarrate firme a los costados.',
+              'Extendé arriba apretando 1s y frená 2s completos la bajada cuidando la rodilla.'
+            ],
+            videoQuery: 'extension de cuadriceps en maquina tecnica correcta',
+            alternativas: [
+              { nombre: 'Prensa 45° Liviana Bombeo Controlado', baseKg: '70', nota: '2 x 14 fluidas sin rebote.' },
+              { nombre: 'Sentadilla Goblet con Mancuerna', baseKg: '16', nota: '2 x 12 controladas.' }
             ]
           },
           {
             id: 'd5_legcurl2',
-            nombre: 'Seated o Lying Leg Curl (Camilla Isquios)',
+            nombre: 'Seated Leg Curl (Camilla Sentada)',
             musculo: 'Isquiotibiales (Volumen Posterior)',
             series: 2,
-            baseKg: '27',
+            baseKg: '23',
             unit: 'kg',
-            metaReps: [12, 10],
+            metaReps: [12, 11],
             repRange: [10, 13],
             restSec: 90,
-            warmup: '1x6 con 18 kg.',
+            warmup: '1x8 con 15 kg alineando el eje rojo con tu rodilla.',
             steps: [
-              '2 series intensas y limpias con retorno controlado de 2-3 segundos.',
-              'Completá las repeticiones sintiendo la tensión en la parte posterior del muslo.'
+              'Alineá el eje de la máquina con tu rodilla, trabá firme los muslos y mantené tobillos a 90°.',
+              '2 series intensas y limpias con retorno controlado de 2-3 segundos.'
             ],
-            videoQuery: 'curl femoral acostado o sentado tecnica',
+            videoQuery: 'curl femoral sentado tecnica correcta isquios',
             alternativas: [
-              { nombre: 'Lying Leg Curl (Camilla Acostada)', baseKg: '25', availableAt: ['cid'], nota: 'Cadera pegada al banco.' },
-              { nombre: 'RDL con Mancuernas', baseKg: '14', nota: '14 kg por mano.' }
+              { nombre: 'Lying Leg Curl (Camilla Acostada)', baseKg: '25', availableAt: ['cid'], nota: 'Disponible si entrenás en Fiter Cid.' },
+              { nombre: 'Curl Femoral con Mancuerna entre Pies en Banco', baseKg: '10', nota: 'Acostada boca abajo en banco plano, 2 x 12.' }
             ]
           },
           {
@@ -1152,12 +1154,12 @@
             nombre: 'Abductores en Máquina (Espalda Pegada Atrás)',
             musculo: 'Glúteo Medio Lateral & Polo Alto ("Forma de P")',
             series: 3,
-            baseKg: '50',
+            baseKg: '65',
             unit: 'kg',
-            metaReps: [15, 15, 14],
-            repRange: [12, 16],
+            metaReps: [16, 15, 14],
+            repRange: [13, 18],
             restSec: 75,
-            warmup: '1x10 con 36 kg.',
+            warmup: '1x10 con 45 kg.',
             steps: [
               'Espalda y sacro bien apoyados contra el respaldo (sin inclinarte adelante).',
               'Abrí con fuerza empujando hacia los costados y sostené 1 segundo en máxima apertura.',
@@ -1165,7 +1167,7 @@
             ],
             videoQuery: 'abductores en maquina sentada espalda apoyada gluteo medio',
             alternativas: [
-              { nombre: 'Patada Polea en Diagonal 30°', baseKg: '9.1', nota: '10-12 reps por pierna.' }
+              { nombre: 'Patada Polea en Diagonal 30°', baseKg: '9.1', nota: '13-15 reps por pierna.' }
             ]
           }
         ]
@@ -1197,7 +1199,7 @@
         cid: { baseKg: '40', note: 'Máq. Cid: 40 kg' }
       },
       d5_ext_prep: {
-        almagro: { baseKg: '34', note: 'Máq. Almagro: 32-36 kg' },
+        almagro: { baseKg: '32', note: 'Máq. Almagro: 32-36 kg' },
         cid: { baseKg: '32', note: 'Máq. Cid: 32 kg' }
       },
       d5_legcurl2: {
@@ -1232,7 +1234,7 @@
       d4_pajaros: { ocupada: 1, molestia: 1, tip: 'Liviano y controlado.' },
       d5_kas: { ocupada: 0, molestia: 0, tip: 'Recorrido corto arriba, cola metida.' },
       d5_ext_prep: { ocupada: 0, molestia: null, tip: 'Rango corto, tempo 3s.' },
-      d5_hack_inv: { ocupada: 1, molestia: 1, tip: 'Prensa con rango cómodo, sin rebote.' },
+      d5_hack_inv: { ocupada: 0, molestia: 0, tip: 'Prensa pies altos con rango cómodo, sin rebote.' },
       d5_hiperext: { ocupada: 0, molestia: 0, tip: 'Pull-through: bisagra suave sin carga axial.' },
       d5_legcurl2: { ocupada: { almagro: 1, cid: 0 }, molestia: { almagro: 1, cid: 0 }, tip: 'Bajada de 3s.' },
       d5_abd_drop: { ocupada: 0, molestia: 0, tip: 'Rango cómodo.' }
@@ -1245,7 +1247,7 @@
     let completedLoaded = false;
     let replacementDates = JSON.parse(localStorage.getItem('mg_replacement_dates_v1') || '{}');
     let painFlags = JSON.parse(localStorage.getItem('mg_pain_flags_v1') || '{}');
-    let activeMeso = parseInt(localStorage.getItem('mg_active_meso') || '2', 10) || 2;
+    let activeMeso = parseInt(localStorage.getItem('mg_active_meso') || '3', 10) || 3;
     let mesoHistory = JSON.parse(localStorage.getItem('mg_meso_history_v1') || '{}');
     let autoregNeutralToday = (localStorage.getItem('mg_autoreg_neutral_date') === getTodayKey());
     let wakeLockSentinel = null;
@@ -1265,35 +1267,46 @@
     let currentReplacementExId = null;
 
     let activeWeek = localStorage.getItem('mg_active_week') || 'sem1';
-    let activeBranch = localStorage.getItem('mg_branch') || ((new Date().getDay() === 0 || new Date().getDay() === 6) ? 'cid' : 'almagro');
+    let activeBranch = localStorage.getItem('mg_branch') || 'almagro';
     let expressMode = (localStorage.getItem('mg_express_date') === getTodayKey() && localStorage.getItem('mg_express_mode') === '1');
     let returnMode = false;
 
-    function detectSessionBranch(weekKey, dayKey) {
-      const comp = allCompleted?.[weekKey]?.[dayKey];
+    function detectBranchFromComp(comp, dayKey) {
       if (comp?.branch === 'cid' || comp?.branch === 'almagro') return comp.branch;
       const txt = `${comp?.dayTitle || ''} ${comp?.rpFeedback?.notes || ''} ${comp?.summary || ''}`;
       if (/cid/i.test(txt)) return 'cid';
-      if (dayKey === 'dia5') return 'cid';
+      const dKey = comp?.dateKey || comp?.date || '';
+      if (dayKey === 'dia5' && dKey && dKey < '2026-12-07') return 'cid';
       return 'almagro';
+    }
+
+    function detectSessionBranch(weekKey, dayKey) {
+      return detectBranchFromComp(allCompleted?.[weekKey]?.[dayKey], dayKey);
     }
 
     function getWorkoutHistoryInsight() {
       const today = getTodayKey();
       let latest = null;
-      Object.keys(allCompleted || {}).forEach(wk => {
-        Object.keys(allCompleted[wk] || {}).forEach(dk => {
-          const c = allCompleted[wk][dk];
-          if (!c || !c.completed) return;
-          const dKey = c.dateKey || c.date || '';
-          const ts = c.completedAt || (dKey ? new Date(dKey + 'T18:00:00').getTime() : 0);
-          if (!latest || ts > latest.ts) {
-            latest = { weekKey: wk, dayKey: dk, dateKey: dKey, ts, dayTitle: c.dayTitle || BASE_ROUTINE[dk]?.title || dk };
-          }
+      let latestCurrent = null;
+      const scanComp = (compObj, inCurrent) => {
+        Object.keys(compObj || {}).forEach(wk => {
+          Object.keys(compObj[wk] || {}).forEach(dk => {
+            const c = compObj[wk][dk];
+            if (!c || !c.completed) return;
+            const dKey = c.dateKey || c.date || '';
+            const ts = c.completedAt || (dKey ? new Date(dKey + 'T18:00:00').getTime() : 0);
+            const entry = { weekKey: wk, dayKey: dk, dateKey: dKey, ts, dayTitle: c.dayTitle || BASE_ROUTINE[dk]?.title || dk, inCurrent };
+            if (!latest || ts > latest.ts) latest = entry;
+            if (inCurrent && (!latestCurrent || ts > latestCurrent.ts)) latestCurrent = entry;
+          });
         });
-      });
+      };
+      scanComp(allCompleted, true);
+      if (!latest && mesoHistory) {
+        Object.values(mesoHistory).forEach(m => scanComp(m?.completed, false));
+      }
       const daysAgo = latest?.dateKey ? daysBetweenDateKeys(latest.dateKey, today) : null;
-      return { latest, daysAgo, isLongBreak: daysAgo !== null && daysAgo >= 6 };
+      return { latest, latestCurrent, daysAgo, isLongBreak: daysAgo !== null && daysAgo >= 6 };
     }
 
     function syncReturnModeDefault() {
@@ -1301,6 +1314,9 @@
       const insight = getWorkoutHistoryInsight();
       if (localStorage.getItem('mg_return_mode_date') === today) {
         returnMode = localStorage.getItem('mg_return_mode') === '1';
+      } else if (getEffRirKey(activeWeek) === 'sem1') {
+        // Semana 1 ya es RIR 3 de calibración suave tras pausa o inicio de mesociclo
+        returnMode = false;
       } else {
         returnMode = !!insight.isLongBreak;
       }
@@ -1317,16 +1333,12 @@
         return { day: 'dia1', reason: 'Completaste los 5 días de esta semana. Podés avanzar a la siguiente semana en ⚙️.' };
       }
 
-      if ((dow === 0 || dow === 6) && pending.includes('dia5')) {
-        return { day: 'dia5', reason: 'Finde: ideal para hacer tu Día 5 (Glúteo C "Forma de P") en Cid Campeador con Naza.' };
-      }
-
-      if (insight.latest && insight.daysAgo !== null && insight.daysAgo <= 1) {
-        const lastWasLower = ['dia1', 'dia3', 'dia5'].includes(insight.latest.dayKey);
+      if (insight.latestCurrent && insight.daysAgo !== null && insight.daysAgo <= 1) {
+        const lastWasLower = ['dia1', 'dia3', 'dia5'].includes(insight.latestCurrent.dayKey);
         if (lastWasLower) {
           const nextTorso = pending.find(d => d === 'dia2' || d === 'dia4');
           if (nextTorso) {
-            return { day: nextTorso, reason: `Como ${insight.daysAgo === 0 ? 'hoy' : 'ayer'} entrenaste piernas, te toca Torso para dejar recuperar el glúteo.` };
+            return { day: nextTorso, reason: `Como ${insight.daysAgo === 0 ? 'hoy' : 'ayer'} entrenaste piernas, hoy te toca Torso para dejar recuperar el glúteo.` };
           }
         } else {
           const nextLower = pending.find(d => d === 'dia1' || d === 'dia3' || d === 'dia5');
@@ -1336,10 +1348,16 @@
         }
       }
 
-      // Si arranca la semana (o vuelve de varios días), elegir el primer día pendiente (Día 1)
+      // Si arranca la semana Lun-Vie o está en 0/5, elegir D1 (o según día hábil pendiente)
+      const weekdayOrder = { 1: 'dia1', 2: 'dia2', 3: 'dia3', 4: 'dia4', 5: 'dia5' };
+      const naturalDay = weekdayOrder[dow];
+      if (naturalDay && pending.includes(naturalDay)) {
+        return { day: naturalDay, reason: `Plan Lunes a Viernes en Fiter Almagro: hoy toca ${BASE_ROUTINE[naturalDay].shortLabel} (${BASE_ROUTINE[naturalDay].title}).` };
+      }
+
       const firstPending = pending[0];
-      if (compWeek && pending.length === 5) {
-        return { day: 'dia1', reason: `Tenés ${RP_WEEKS[wk]?.short || 'la semana'} en 0/5: lo ideal es arrancar en orden por el Día 1 (Glúteo A & Isquios).` };
+      if (pending.length === 5) {
+        return { day: 'dia1', reason: `Tenés ${RP_WEEKS[wk]?.short || 'la semana'} en 0/5: arrancá por el Día 1 (Glúteo A & Isquios) en Fiter Almagro.` };
       }
       return { day: firstPending, reason: `Siguiente sesión pendiente de ${RP_WEEKS[wk]?.short || 'tu semana'}: ${BASE_ROUTINE[firstPending].shortLabel}.` };
     }
@@ -1631,7 +1649,7 @@
               if (sets.length === 0) return;
               const comp = mObj.completed?.[wk]?.[dk];
               const dateKey = comp?.dateKey || comp?.date || mKey;
-              const sessBranch = comp?.branch || (dk === 'dia5' ? 'cid' : 'almagro');
+              const sessBranch = detectBranchFromComp(comp, dk);
               const rec = { weekKey: wk, dayKey: dk, sets, dateKey, branch: sessBranch };
               if (!bestAny) bestAny = rec;
               if (!bestSameBranch && sessBranch === preferBranch) bestSameBranch = rec;
@@ -1673,7 +1691,7 @@
             if (excludeWeek && excludeDay && logsMap === allLogs && wk === excludeWeek && dk === excludeDay) return;
             const sets = logsMap[wk][dk]?.[exId] || [];
             const comp = completedMap?.[wk]?.[dk];
-            const sessBranch = comp?.branch || ((comp && /cid/i.test(`${comp.dayTitle || ''} ${comp.summary || ''}`)) ? 'cid' : (dk === 'dia5' ? 'cid' : 'almagro'));
+            const sessBranch = detectBranchFromComp(comp, dk);
             if (sessBranch !== branch) return;
             sets.forEach(s => {
               if (!s || !s.completed || !s.reps) return;
@@ -1896,6 +1914,17 @@
             badge: (pKg === 0 || effEx.unit === 'corporal')
               ? `Retorno: ${safeReps} reps (RIR 2)`
               : `Retorno: ${effectivePrevKg} × ${safeReps} (RIR 2)`
+          };
+        }
+
+        // Semana 1 (RIR 3): calibración cómoda con el último peso trabajado sin exigir récord
+        if (getEffRirKey(weekKey) === 'sem1' && !weekObj.held) {
+          return {
+            sugKg: effectivePrevKg,
+            sugReps: baseRep,
+            badge: (pKg === 0 || effEx.unit === 'corporal')
+              ? `Sem 1: ${baseRep} reps (RIR 3)`
+              : `Sem 1: ${effectivePrevKg} × ${baseRep} (RIR 3)`
           };
         }
 
@@ -3542,9 +3571,6 @@
       const today = getTodayKey();
       localStorage.setItem('mg_active_day', dk);
       localStorage.setItem('mg_active_day_date', today);
-      if (dk === 'dia5' && !localStorage.getItem('mg_branch_manual_today_' + today)) {
-        activeBranch = 'cid';
-      }
       db.ref('gym_v2/state').update({ activeDay: dk, activeDayDate: today, updatedAt: Date.now() }).catch(() => {});
       renderAll();
     }
@@ -3786,17 +3812,23 @@
       document.getElementById('prs-board-list').innerHTML = keyLifts.map(item => {
         let bestKg = 0;
         let bestStr = item.fallback;
-        Object.values(allLogs).forEach(wkObj => {
-          Object.values(wkObj || {}).forEach(dayMap => {
-            item.ids.forEach(id => {
-              (dayMap?.[id] || []).forEach(s => {
-                if (s && s.completed) {
-                  const k = parseFloat(String(s.kg).replace(',', '.')) || 0;
-                  if (k >= bestKg && k > 0) {
-                    bestKg = k;
-                    bestStr = `${s.kg} kg × ${s.reps}`;
+        const logSources = [allLogs];
+        if (mesoHistory) {
+          Object.values(mesoHistory).forEach(m => { if (m && m.logs) logSources.push(m.logs); });
+        }
+        logSources.forEach(src => {
+          Object.values(src || {}).forEach(wkObj => {
+            Object.values(wkObj || {}).forEach(dayMap => {
+              item.ids.forEach(id => {
+                (dayMap?.[id] || []).forEach(s => {
+                  if (s && s.completed) {
+                    const k = parseFloat(String(s.kg).replace(',', '.')) || 0;
+                    if (k >= bestKg && k > 0) {
+                      bestKg = k;
+                      bestStr = `${s.kg} kg × ${s.reps}`;
+                    }
                   }
-                }
+                });
               });
             });
           });
@@ -3942,7 +3974,9 @@ REGLAS DE ORO:
 1. Español rioplatense cálido, seguro, práctico y conciso (2-3 párrafos cortos o viñetas claras para leer rápido en el gym). Llamala "Male" o "Caritas" (PROHIBIDO llamarla "reina").
 2. CONTEXTO TEMPORAL Y ESTADO REAL DE HOY:
    - Fecha y hora actual: ${todayStr}
-   - Sede seleccionada ahora: ${activeBranch === 'cid' ? 'Fiter Cid Campeador (donde va los findes con Naza)' : 'Fiter Almagro (su sede habitual de semana)'}
+   - Mesociclo y esquema actual: Mesociclo ${activeMeso} de Verano — Lunes a Viernes fijo en Fiter Almagro (Lun D1 Glúteo A, Mar D2 Torso A, Mié D3 Glúteo B, Jue D4 Torso B, Vie D5 Glúteo C "Forma de P" 100% adaptado a Almagro). Sábado y Domingo descanso.
+   - Contexto nutricional y físico: Hasta el Dom 13/12 (casamiento) mantiene déficit suave (1.500-1.550 kcal) y Semana 1 RIR 3 para llegar firme y cero hinchada; desde el Lun 14/12 arranca etapa de ganancia muscular limpia todo el verano (y desde el 04/01 trabaja en colonia 13:30-17:30 hs, ideal entrenar a la mañana).
+   - Sede seleccionada ahora: ${activeBranch === 'cid' ? 'Fiter Cid Campeador (o sede alternativa con Naza)' : 'Fiter Almagro (su sede habitual de Lunes a Viernes)'}
    - Semana activa en pantalla: ${w.short} — Intensidad efectiva: ${w.rir}${w.held ? ' (REPETIDA para consolidar por semana previa incompleta)' : ''} | Día en pantalla: ${dayObj.shortLabel} (${activeDay}: ${dayObj.title})
    - Regla automática de cambio de semana: ≥4/5 días hechos avanza a la siguiente intensidad RIR; ≤3/5 días hechos repite el mismo RIR la semana siguiente; después de Sem 4 siempre pasa a Descarga (60% carga).
    - Tarjeta de cada ejercicio: tiene botones directos de 1 toque "🔄 Ocupada" y "⚠️ Molestia" (si no hace falta abrir el chat, podés recordarle que los toque directo).
@@ -3950,11 +3984,10 @@ REGLAS DE ORO:
    - Modo Retorno Post-Pausa activo: ${returnMode ? 'SÍ (apuntar a igualar o -1 rep de su última marca a RIR 2 sin exigir récord)' : 'NO'} | Modo Express 35m: ${expressMode ? 'SÍ' : 'NO'}
    - Sugerencia automática del Copiloto para hoy: ${sug.day} (${sug.reason})
 3. DIFERENCIAS REALES ENTRE SEDES FITER (¡CLAVE!):
-   - Fiter Almagro (habitual): Hip Thrust máquina = 25 a 30 kg (con 25kg hace ~12,11,10; si sube a 30kg apuntar a ~7-9 reps controladas), Abductores = 72 kg, Seated Leg Curl = 23 kg, Extensión Cuádriceps = 32-36 kg, cinta elevación 12-14 = ~7-8% real.
-   - Fiter Cid Campeador (findes con Naza — ahí suele hacer Día 5): Hip Thrust máquina = 40 kg (rango largo, ~13-15 reps), Abductores = 50 kg (espalda pegada) o 62 kg (inclinada), Extensión = 32 kg (polea pesada), Camilla Isquios = 27 kg, Sentadilla Smith = 20 kg por lado.
+   - Fiter Almagro (habitual Lun-Vie): Hip Thrust máquina = 25 a 30 kg (con 25kg hace ~12-14 reps), Abductores = 65-72 kg, Seated Leg Curl = 23 kg, Extensión Cuádriceps = 32-36 kg, Smith pies adelantados = 15-20 kg/lado, cinta elevación 12-14 = ~7-8% real.
+   - Fiter Cid Campeador / Banco Ciudad (eventual con Naza): si va a otra sede, puede usar el selector o el cálculo automático "⚖️ KG ➔ REPS". En Cid: Hip Thrust máquina = 40 kg (rango largo), Abductores = 50 kg (espalda pegada) o 62 kg (inclinada), Extensión = 32 kg (polea pesada), Camilla Isquios = 27 kg.
 4. CRITERIO PARA ORGANIZAR SU SEMANA O IMPREVISTOS:
-   - Si cuenta que tuvo exámenes/finales, no vino hace varios días, tiene poco tiempo o te dice qué días va a poder ir esta semana (ej: "voy hoy jueves, capaz viernes y el sábado con Naza"): ARMALE EL PLAN EXACTO SIN DUDAR.
-   - Regla: evitar dos días seguidos de piernas (intercalar Pierna -> Torso -> Pierna). Si va el finde con Naza al Fiter Cid Campeador, reservale el Día 5 para ese día en pareja. Si vuelve tras >=6 días sin ir, indicále pesos de su última marca real a RIR 2 (Modo Retorno) sin exigir subir kilos hoy.
+   - Plan base de verano: Lun D1 ➔ Mar D2 ➔ Mié D3 ➔ Jue D4 ➔ Vie D5 en Almagro. Si falta algún día o reorganiza por clínicas/casamiento/colonia: evitar dos días seguidos de piernas (intercalar Pierna -> Torso -> Pierna). Si estuvo parada varios días, usar Semana 1 RIR 3 (o Modo Retorno RIR 2) sin forzar récord el primer día.
    - Si pregunta "si pongo X kg a cuántas repes apunto", calculale el rango exacto usando su última marca real de abajo.
    - PRIORIDAD ESTÉTICA N° 1 DE MALE: Agrandar y redondear cadera lateral (Glúteo Medio) + proyección de glúteo ("Forma de P") manteniendo cintura finita (cero oblicuos pesados; cuidar rótula con bajadas de 2-3s; vuelos laterales 4 kg brazos largos sin trapecio; patada diagonal arrancar por pierna izquierda fresca + 30s pausa).
 5. ACCIONES REALES EN LA APP (¡USALAS SIEMPRE QUE CORRESPONDA!):
@@ -4217,9 +4250,17 @@ ${fullCatalogLines}`;
         lastTransition = st.lastTransition || null;
         stateLoaded = true;
         let changed = false;
-        if (st.activeMeso && st.activeMeso !== activeMeso) {
-          activeMeso = parseInt(st.activeMeso, 10) || 2;
+        const incomingMeso = parseInt(st.activeMeso, 10);
+        if (incomingMeso && incomingMeso !== activeMeso) {
+          activeMeso = incomingMeso;
           localStorage.setItem('mg_active_meso', String(activeMeso));
+          // Limpiar caché local del mesociclo anterior al detectar cambio de meso en Firebase
+          allLogs = {};
+          allCompleted = {};
+          extraSetsMap = {};
+          localStorage.setItem('mg_logs_v2', '{}');
+          localStorage.setItem('mg_completed_v2', '{}');
+          localStorage.setItem('mg_extrasets_v2', '{}');
           changed = true;
         }
         if (st.activeWeek && RP_WEEKS[st.activeWeek] && st.activeWeek !== activeWeek) {
@@ -4228,12 +4269,13 @@ ${fullCatalogLines}`;
           changed = true;
         }
         const today = getTodayKey();
-        if (st.activeDay && BASE_ROUTINE[st.activeDay] && st.activeDayDate === today && st.activeDay !== activeDay) {
+        if (st.activeDay && BASE_ROUTINE[st.activeDay] && (st.activeDayDate === today || changed) && st.activeDay !== activeDay) {
           activeDay = st.activeDay;
           localStorage.setItem('mg_active_day', activeDay);
-          localStorage.setItem('mg_active_day_date', today);
+          localStorage.setItem('mg_active_day_date', st.activeDayDate || today);
           changed = true;
         }
+        syncReturnModeDefault();
         if (changed) renderAll();
         else { renderHeaderAndWeekPills(); renderSmartCopilotCard(); }
         maybeAutoCloseWeek();
@@ -4244,6 +4286,8 @@ ${fullCatalogLines}`;
         if (val) {
           mesoHistory = val;
           localStorage.setItem('mg_meso_history_v1', JSON.stringify(mesoHistory));
+          renderActiveWorkout();
+          renderProgressView();
         }
       });
 
@@ -4266,30 +4310,24 @@ ${fullCatalogLines}`;
       attachGymPainFlagListener(getTodayKey());
 
       db.ref('gym_v2/logs').on('value', snap => {
-        const val = snap.val();
-        if (val) {
-          allLogs = val;
-          localStorage.setItem('mg_logs_v2', JSON.stringify(allLogs));
-          syncLogsSurgically();
-          renderProgressView();
-        }
+        allLogs = snap.val() || {};
+        localStorage.setItem('mg_logs_v2', JSON.stringify(allLogs));
+        syncLogsSurgically();
+        renderProgressView();
       });
 
       db.ref('gym_v2/completed').on('value', snap => {
-        const val = snap.val();
+        allCompleted = snap.val() || {};
+        localStorage.setItem('mg_completed_v2', JSON.stringify(allCompleted));
         completedLoaded = true;
-        if (val) {
-          allCompleted = val;
-          localStorage.setItem('mg_completed_v2', JSON.stringify(allCompleted));
-          syncReturnModeDefault();
-          const today = getTodayKey();
-          if (localStorage.getItem('mg_active_day_date') !== today) {
-            activeDay = guessBestDayForToday();
-          }
-          renderHeaderAndWeekPills();
-          renderDaySelector();
-          renderActiveWorkout();
+        syncReturnModeDefault();
+        const today = getTodayKey();
+        if (localStorage.getItem('mg_active_day_date') !== today) {
+          activeDay = guessBestDayForToday();
         }
+        renderHeaderAndWeekPills();
+        renderDaySelector();
+        renderActiveWorkout();
         maybeAutoCloseWeek();
       });
 
