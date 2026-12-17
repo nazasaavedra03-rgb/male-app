@@ -573,24 +573,24 @@
         exercises: [
           {
             id: 'd1_hipthrust',
-            nombre: 'Hip Thrust en Máquina (o Barra Libre)',
+            nombre: 'Hip Thrust con Barra Libre (Peso Total)',
             musculo: 'Glúteo Mayor (Acortamiento & Volumen)',
             series: 3,
-            baseKg: '25',
+            baseKg: '100',
             unit: 'kg',
             metaReps: [12, 11, 10],
             repRange: [10, 12],
             restSec: 150,
-            warmup: '2 series de aproximación: 1x10 con 12-15 kg ➔ 1x6 con 20 kg.',
+            warmup: '2 series de aproximación: 1x10 al ~50% (50 kg) ➔ 1x5 al ~75% (75 kg) antes de las series efectivas.',
             steps: [
               'Apoyá la base de las escápulas y mantené el mentón pegado al pecho mirando al frente.',
               'Empujá desde los talones haciendo retroversión pélvica (metiendo la cola) arriba del todo.',
               'Sostené 1 segundo clavado arriba apretando glúteo sin arquear la cintura.'
             ],
-            videoQuery: 'hip thrust en maquina tecnica correcta gluteos',
+            videoQuery: 'hip thrust con barra libre tecnica correcta gluteos',
             alternativas: [
-              { nombre: 'Hip Thrust con Barra Libre y Almohadilla', baseKg: '55', nota: '25 kg de máquina equivalen a ~55-60 kg en barra libre.' },
-              { nombre: 'Puente de Glúteos Guiado en Smith', baseKg: '45', nota: 'Recorrido estable enfocando el tercio superior.' }
+              { nombre: 'Hip Thrust en Máquina (Fiter)', baseKg: '25', branchKg: { almagro: '25', cid: '40' }, nota: 'Máq. Almagro: 25-30 kg · Máq. Cid: 40 kg (rango largo). Se registra aparte de la barra libre.' },
+              { nombre: 'Puente de Glúteos Guiado en Smith', baseKg: '45', nota: 'Recorrido estable enfocando el tercio superior (peso sin contar barra).' }
             ]
           },
           {
@@ -1178,10 +1178,6 @@
     // 3. STATE MANAGEMENT, COPILOT & REALTIME SYNC
     // ==========================================
     const BRANCH_CALIBRATION = {
-      d1_hipthrust: {
-        almagro: { baseKg: '25', note: 'Máq. Almagro: 25-30 kg' },
-        cid: { baseKg: '40', note: 'Máq. Cid: 40 kg (rango largo)' }
-      },
       d1_abductores: {
         almagro: { baseKg: '72', note: 'Máq. Almagro: 72 kg' },
         cid: { baseKg: '62', note: 'Máq. Cid: 62 kg' }
@@ -1213,7 +1209,7 @@
     };
 
     const QUICK_SWAP = {
-      d1_hipthrust: { ocupada: 0, molestia: 1, tip: 'Smith estable: cola metida arriba, sin arquear lumbar.' },
+      d1_hipthrust: { ocupada: 0, molestia: 1, tip: 'Si la barra está ocupada pasás directo a la Máquina (25-30 kg Alm / 40 kg Cid) sin mezclar marcas; si molesta lumbar, Smith guiada.' },
       d1_rdl: { ocupada: 0, molestia: 1, tip: 'Bisagra corta, espalda neutra; frená antes si tira la lumbar.' },
       d1_legcurl: { ocupada: { almagro: 1, cid: 0 }, molestia: { almagro: 1, cid: 0 }, tip: 'Cero tirón en rótula: bajada de 3s.' },
       d1_abductores: { ocupada: 0, molestia: 0, tip: 'Rango cómodo, sin forzar la apertura máxima.' },
@@ -2707,7 +2703,7 @@
         return `
           <button type="button" onclick="applyReplacementFromSheet('${exId}', ${i})" class="w-full min-h-[44px] p-3 rounded-2xl border text-left transition ${isSel ? 'border-amber-500 bg-amber-500/15 text-white' : 'border-zinc-800 bg-zinc-950 text-zinc-200 hover:border-zinc-700'}">
             <span class="text-xs font-black block">🔄 ${MaleCore.escapeHtml(alt.nombre)}</span>
-            <span class="text-[11px] text-amber-300 font-semibold block">Equivalencia: ${MaleCore.escapeHtml(alt.baseKg)} ${MaleCore.escapeHtml(rawEx.unit)}</span>
+            <span class="text-[11px] text-amber-300 font-semibold block">Equivalencia: ${MaleCore.escapeHtml(alt.branchKg?.[activeBranch] || alt.baseKg)} ${MaleCore.escapeHtml(rawEx.unit)}</span>
             <span class="text-[11px] text-zinc-400 block mt-0.5">${MaleCore.escapeHtml(alt.nota || '')}</span>
           </button>
         `;
@@ -3060,7 +3056,7 @@
         html += `
           <button onclick="applyReplacement(${i})" class="w-full p-3 rounded-2xl border text-left transition ${isSel ? 'border-amber-500 bg-amber-500/15 text-white' : 'border-zinc-800 bg-zinc-950 text-zinc-300 hover:border-zinc-700'}">
             <span class="text-xs font-black block">🔄 ${alt.nombre}</span>
-            <span class="text-[11px] text-amber-300 font-semibold block">Equivalencia: ${alt.baseKg} ${rawEx.unit}</span>
+            <span class="text-[11px] text-amber-300 font-semibold block">Equivalencia: ${alt.branchKg?.[activeBranch] || alt.baseKg} ${rawEx.unit}</span>
             <span class="text-[10px] text-zinc-400 block mt-0.5">${alt.nota}</span>
           </button>
         `;
@@ -3253,13 +3249,15 @@
     }
 
     function confirmFinishSession() {
-      const dayObj = BASE_ROUTINE[activeDay];
-      const dayLogs = allLogs?.[activeWeek]?.[activeDay] || {};
+      const completedDayKey = activeDay;
+      const completedWeekKey = activeWeek;
+      const dayObj = BASE_ROUTINE[completedDayKey];
+      const dayLogs = allLogs?.[completedWeekKey]?.[completedDayKey] || {};
       let tonnage = 0;
       const summaryParts = [];
 
       dayObj.exercises.forEach(rawEx => {
-        const ex = getEffectiveExercise(activeDay, rawEx);
+        const ex = getEffectiveExercise(completedDayKey, rawEx);
         if (ex.painSkip) {
           summaryParts.push(`${ex.nombre.split('(')[0].trim()} (salteado por molestia)`);
           return;
@@ -3284,11 +3282,11 @@
         completed: true,
         completedAt: Date.now(),
         dateKey: todayKey,
-        dayKey: activeDay,
+        dayKey: completedDayKey,
         branch: activeBranch,
         dayTitle: `${dayObj.title} (${activeBranch === 'cid' ? 'Fiter Cid' : 'Fiter Almagro'})`,
-        week: activeWeek,
-        rirTarget: returnMode ? 'RIR 2 (Retorno)' : getWeekObj(activeWeek).rir,
+        week: completedWeekKey,
+        rirTarget: returnMode ? 'RIR 2 (Retorno)' : getWeekObj(completedWeekKey).rir,
         tonnageKg: Math.round(tonnage),
         summary: summaryParts.join(' • ') || dayObj.title,
         rpFeedback: {
@@ -3301,21 +3299,23 @@
         }
       };
 
-      if (!allCompleted[activeWeek]) allCompleted[activeWeek] = {};
-      allCompleted[activeWeek][activeDay] = payload;
+      if (!allCompleted[completedWeekKey]) allCompleted[completedWeekKey] = {};
+      allCompleted[completedWeekKey][completedDayKey] = payload;
       localStorage.setItem('mg_completed_v2', JSON.stringify(allCompleted));
+      localStorage.setItem('mg_active_day', completedDayKey);
+      localStorage.setItem('mg_active_day_date', todayKey);
 
       // Sync to Firebase gym_v2 + Cross-App Bridge for Male Día & Male Nutri!
-      db.ref(`gym_v2/completed/${activeWeek}/${activeDay}`).set(payload).catch(() => {});
+      db.ref(`gym_v2/completed/${completedWeekKey}/${completedDayKey}`).set(payload).catch(() => {});
       db.ref(`gym_v2/daily_bridge/${todayKey}`).update({
         trainedToday: true,
-        isLowerBody: ['dia1', 'dia3', 'dia5'].includes(activeDay),
-        dayKey: activeDay,
+        isLowerBody: ['dia1', 'dia3', 'dia5'].includes(completedDayKey),
+        dayKey: completedDayKey,
         dayTitle: payload.dayTitle,
         summary: payload.summary,
         timestamp: Date.now()
       }).catch(() => {});
-      db.ref(`gym_completed_sessions/v2_${activeWeek}_${activeDay}_${Date.now()}`).set(payload).catch(() => {});
+      db.ref(`gym_completed_sessions/v2_${completedWeekKey}_${completedDayKey}_${Date.now()}`).set(payload).catch(() => {});
 
       closeFinishSessionModal();
       stopRestTimer();
@@ -3796,7 +3796,7 @@
       // PRs showcase (combines real historical records + all key lifts including Búlgaras!)
       const keyLifts = [
         { label: 'Sentadilla Búlgara', ids: ['d3_bulgara'], fallback: '14 kg × 11' },
-        { label: 'Hip Thrust (Almagro / Cid)', ids: ['d1_hipthrust', 'd5_kas'], fallback: '25 kg Alm / 40 kg Cid' },
+        { label: 'Hip Thrust Barra Libre', ids: ['d1_hipthrust'], fallback: '100 kg × 10' },
         { label: 'Prensa 45°', ids: ['d3_prensa'], fallback: '100 kg × 12' },
         { label: 'Abductores', ids: ['d1_abductores', 'd5_abd_drop'], fallback: '72 kg × 20' },
         { label: 'RDL Mancuernas', ids: ['d1_rdl'], fallback: '16 kg/mano × 11' },
@@ -3975,7 +3975,9 @@ REGLAS DE ORO:
 2. CONTEXTO TEMPORAL Y ESTADO REAL DE HOY:
    - Fecha y hora actual: ${todayStr}
    - Mesociclo y esquema actual: Mesociclo ${activeMeso} de Verano — Lunes a Viernes fijo en Fiter Almagro (Lun D1 Glúteo A, Mar D2 Torso A, Mié D3 Glúteo B, Jue D4 Torso B, Vie D5 Glúteo C "Forma de P" 100% adaptado a Almagro). Sábado y Domingo descanso.
-   - Contexto nutricional y físico: Hasta el Dom 13/12 (casamiento) mantiene déficit suave (1.500-1.550 kcal) y Semana 1 RIR 3 para llegar firme y cero hinchada; desde el Lun 14/12 arranca etapa de ganancia muscular limpia todo el verano (y desde el 04/01 trabaja en colonia 13:30-17:30 hs, ideal entrenar a la mañana).
+   - Contexto nutricional y actividad actual: ${MaleCore.isPostWeddingPhase(getTodayKey())
+        ? 'Etapa activa de verano (Ganancia Muscular Limpia post-casamiento): 1.580 kcal descanso / 1.630 kcal torso / 1.700 kcal pierna con 110g de proteína. Ya cerró todos los finales de FOUBA (solo clínicas puntuales en diciembre), empezó a trabajar en un consultorio odontológico y desde el 04/01 suma colonia (13:30-17:30 hs, ideal entrenar a la mañana).'
+        : 'Mantiene déficit suave pre-casamiento (1.500-1.550 kcal, 110g P) y Semana 1 RIR 3 para llegar firme y cero hinchada.'}
    - Sede seleccionada ahora: ${activeBranch === 'cid' ? 'Fiter Cid Campeador (o sede alternativa con Naza)' : 'Fiter Almagro (su sede habitual de Lunes a Viernes)'}
    - Semana activa en pantalla: ${w.short} — Intensidad efectiva: ${w.rir}${w.held ? ' (REPETIDA para consolidar por semana previa incompleta)' : ''} | Día en pantalla: ${dayObj.shortLabel} (${activeDay}: ${dayObj.title})
    - Regla automática de cambio de semana: ≥4/5 días hechos avanza a la siguiente intensidad RIR; ≤3/5 días hechos repite el mismo RIR la semana siguiente; después de Sem 4 siempre pasa a Descarga (60% carga).
@@ -3984,10 +3986,10 @@ REGLAS DE ORO:
    - Modo Retorno Post-Pausa activo: ${returnMode ? 'SÍ (apuntar a igualar o -1 rep de su última marca a RIR 2 sin exigir récord)' : 'NO'} | Modo Express 35m: ${expressMode ? 'SÍ' : 'NO'}
    - Sugerencia automática del Copiloto para hoy: ${sug.day} (${sug.reason})
 3. DIFERENCIAS REALES ENTRE SEDES FITER (¡CLAVE!):
-   - Fiter Almagro (habitual Lun-Vie): Hip Thrust máquina = 25 a 30 kg (con 25kg hace ~12-14 reps), Abductores = 65-72 kg, Seated Leg Curl = 23 kg, Extensión Cuádriceps = 32-36 kg, Smith pies adelantados = 15-20 kg/lado, cinta elevación 12-14 = ~7-8% real.
+   - Fiter Almagro (habitual Lun-Vie): En Día 1 su Hip Thrust principal es **Barra Libre (peso total ~100 kg × 10)**; mientras que el Hip Thrust en **Máquina** (alt0 de D1 y principal de D5 Kas) equivale a **25–30 kg** en Almagro / **40 kg** en Cid (van por separado para no mezclar cargas). Resto en Almagro: Abductores = 65-72 kg, Seated Leg Curl = 23 kg, Extensión Cuádriceps = 32-36 kg, Smith pies adelantados = 15-20 kg/lado, cinta elevación 12-14 = ~7-8% real.
    - Fiter Cid Campeador / Banco Ciudad (eventual con Naza): si va a otra sede, puede usar el selector o el cálculo automático "⚖️ KG ➔ REPS". En Cid: Hip Thrust máquina = 40 kg (rango largo), Abductores = 50 kg (espalda pegada) o 62 kg (inclinada), Extensión = 32 kg (polea pesada), Camilla Isquios = 27 kg.
 4. CRITERIO PARA ORGANIZAR SU SEMANA O IMPREVISTOS:
-   - Plan base de verano: Lun D1 ➔ Mar D2 ➔ Mié D3 ➔ Jue D4 ➔ Vie D5 en Almagro. Si falta algún día o reorganiza por clínicas/casamiento/colonia: evitar dos días seguidos de piernas (intercalar Pierna -> Torso -> Pierna). Si estuvo parada varios días, usar Semana 1 RIR 3 (o Modo Retorno RIR 2) sin forzar récord el primer día.
+   - Plan base de verano: Lun D1 ➔ Mar D2 ➔ Mié D3 ➔ Jue D4 ➔ Vie D5 en Almagro. Si falta algún día o reorganiza por clínicas/consultorio/colonia: evitar dos días seguidos de piernas (intercalar Pierna -> Torso -> Pierna). Si estuvo parada varios días, usar Semana 1 RIR 3 (o Modo Retorno RIR 2) sin forzar récord el primer día.
    - Si pregunta "si pongo X kg a cuántas repes apunto", calculale el rango exacto usando su última marca real de abajo.
    - PRIORIDAD ESTÉTICA N° 1 DE MALE: Agrandar y redondear cadera lateral (Glúteo Medio) + proyección de glúteo ("Forma de P") manteniendo cintura finita (cero oblicuos pesados; cuidar rótula con bajadas de 2-3s; vuelos laterales 4 kg brazos largos sin trapecio; patada diagonal arrancar por pierna izquierda fresca + 30s pausa).
 5. ACCIONES REALES EN LA APP (¡USALAS SIEMPRE QUE CORRESPONDA!):
@@ -4004,7 +4006,7 @@ REGLAS DE ORO:
    - Anotar series si Male te pide que le registres lo que hizo:
      {"action":"LOG_SETS","day":"dia3","exId":"d3_bulgara","sets":[{"kg":"14","reps":10},{"kg":"14","reps":10},{"kg":"14","reps":9}]}
    - Ajustar peso/repes sugeridos de un ejercicio:
-     {"action":"OVERRIDE_EX","exId":"d1_hipthrust","baseKg":"30","metaReps":[9,8,8]}
+     {"action":"OVERRIDE_EX","exId":"d1_hipthrust","baseKg":"100","metaReps":[10,10,9]}
    - Si Male te dicta por voz o texto series ya hechas (ej. "hice 25 kilos por 12, 11 y 10 en hip thrust"), emití LOG_SETS y confirmale en 1 línea corta sin vueltas.
 
 HISTORIAL COMPLETO Y PESOS REALES DE LOS 25 EJERCICIOS DE MALE:
