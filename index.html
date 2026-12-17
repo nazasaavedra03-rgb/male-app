@@ -1868,8 +1868,8 @@ Si Male te pregunta acá por un peso, repeticiones o qué día hacer hoy, RESPON
         ? '- CLÍNICAS DE DICIEMBRE: Solo sigue yendo puntualmente los jueves (y quizá algún viernes) de diciembre hasta completar su tope de Cirugía; el resto de los días está libre casi de vacaciones.'
         : '- VACACIONES DE VERANO: Facultad cerrada hasta el próximo ciclo.';
       const coloniaStatus = tKey >= '2027-01-04'
-        ? '- TRABAJO DE VERANO ACTUAL: Trabaja en la colonia de vacaciones de 13:30 a 17:30 hs en el mismo club donde Naza es guardavidas (mañanas libres ideales para entrenar en Fiter antes del turno).'
-        : '- PRÓXIMO TRABAJO DE VERANO: A partir del lunes 04/01 arranca a trabajar en la colonia de 13:30 a 17:30 hs en el mismo club donde Naza es guardavidas.';
+        ? '- TRABAJO ACTUAL: Trabaja en un consultorio odontológico y en la colonia de vacaciones de 13:30 a 17:30 hs en el mismo club donde Naza es guardavidas (mañanas libres ideales para entrenar en Fiter antes del turno).'
+        : '- TRABAJO ACTUAL & VERANO: Empezó a trabajar en un consultorio odontológico (sin inventar días ni horarios fijos) y a partir del lunes 04/01 arranca además la colonia de 13:30 a 17:30 hs en el mismo club donde Naza es guardavidas.';
       const nutritionPhase = tKey <= '2026-12-13'
         ? 'Hasta el Domingo 13/12 (Casamiento) mantiene déficit suave (1.500-1.550 kcal, 110g P) + Semana 1 (RIR 3) para verse tonificada y desinflamada con el vestido.'
         : 'Desde el Lunes 14/12 está en etapa de Verano de Ganancia Muscular Limpia (1.580-1.700+ kcal, 110g P) para construir glúteos y piernas con constancia total.';
@@ -2092,7 +2092,7 @@ REGLAS DE COHERENCIA DICIEMBRE / VERANO:
 1. SI HOY ES ${dayName.toUpperCase()}, MAÑANA ES ${tomorrowName.toUpperCase()}.
 2. ESQUEMA GYM (LUNES A VIERNES EN FITER ALMAGRO): Lun Día 1 (Glúteo A), Mar Día 2 (Torso A), Mié Día 3 (Glúteo B), Jue Día 4 (Torso B), Vie Día 5 (Glúteo C). Sábado y Domingo descanso muscular.
 3. FACU & CLÍNICAS: Ya aprobó casi todo el año${tKeyAnchor <= '2026-12-09' ? '; solo le queda un último final tranquilo este miércoles 09/12' : ' (finales cerrados)'} y clínicas puntuales de Cirugía en diciembre (jueves y quizá viernes) hasta llegar al tope.
-4. CASAMIENTO & NUTRI: Hasta el 13/12 déficit suave; desde el 14/12 ganancia muscular limpia de verano. ${tKeyAnchor >= '2027-01-04' ? 'TRABAJO ACTUAL: Colonia de 13:30 a 17:30 hs en el club de Naza.' : 'DESDE EL 04/01: Arranca trabajo en colonia 13:30 a 17:30 hs en el club de Naza.'}
+4. ${tKeyAnchor <= '2026-12-13' ? 'CASAMIENTO & NUTRI: Hasta el 13/12 déficit suave (1.500-1.550 kcal, 110g P).' : 'FASE ACTUAL (VERANO POST-CASAMIENTO): Ganancia muscular limpia (1.580 descanso / 1.630 torso / 1.700 pierna, 110g P). Trabajo actual: consultorio odontológico.'} ${tKeyAnchor >= '2027-01-04' ? 'COLONIA ACTIVA: 13:30 a 17:30 hs en el club de Naza.' : 'DESDE EL 04/01: Arranca además colonia 13:30 a 17:30 hs en el club de Naza.'}
 ================================================================================`;
 
       return text;
@@ -3334,7 +3334,7 @@ REGLAS DE TONO Y ESTILO:
 1. Llámala "Caritas" o "Male" con dulzura natural. NUNCA la llames "reina" ni uses frases acartonadas como "mensaje con amor".
 2. Saludo según el momento del día: ${slotGreetingRule}
 3. Si hoy tiene parcial o médico agendado, dale apoyo y motivación máxima (si ya pasó, preguntale cómo le fue).
-4. Menciona con naturalidad el momento real que vive Male (vacaciones de verano / cierre de año tras haber metido todos los finales pesados, esquema Lunes a Viernes en Fiter Almagro, clínicas puntuales de Cirugía en diciembre hasta cerrar tope, o colonia de 13:30–17:30 hs desde el 04/01). Si ya es tarde o noche, preguntale cómo estuvo su día.
+4. Menciona con naturalidad el momento real que vive Male (vacaciones de verano / cierre de año tras haber metido todos los finales pesados, trabajo en el consultorio odontológico, esquema Lunes a Viernes en Fiter Almagro, clínicas puntuales de Cirugía en diciembre hasta cerrar tope, o colonia de 13:30–17:30 hs desde el 04/01). Si ya es tarde o noche, preguntale cómo estuvo su día.
 5. Si hay una victoria reciente o algo de lo que haya hablado días anteriores, hacé una mención linda, orgullosa y motivadora sobre eso respetando la temporalidad exacta indicada.
 6. Hidratación y Creatina: Recordale sus 5g de creatina (Día ${creatineDay}) y seguir con la botellita de agua adaptado al momento actual.
 7. Si hoy es día de gym o día previo, recuérdale con entusiasmo y claridad su sesión en Fiter Almagro o su descanso de finde.
